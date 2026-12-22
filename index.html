@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>압도적 국어 클리닉</title>
+<meta name="theme-color" content="#C9551F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="압도적 클리닉">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--or:#C9551F;--ors:#FCE9DF;--ink:#1d1a17;--mut:#6f675f;--line:#e8e0d8;--bg:#fff;--soft:#f7f3ef;--bl:#1f4fa0;--bls:#e6eefb;--rd:#b3261e;--rds:#fbe6e4;--gr:#1d7a46;--grs:#e3f4ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.pri{background:var(--or);border-color:var(--or);color:#fff;font-weight:700}
+.dan{color:var(--rd);border-color:#f0c9c5}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:16px;min-height:46px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+header{background:var(--or);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:20px;flex:1}
+header small{display:block;font-size:13px;opacity:.9;font-weight:400}
+header button{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff;min-height:38px;padding:6px 12px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:18px}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+.seg{display:flex;gap:6px;margin:4px 0 8px}
+.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.tabs button{font-size:15px;padding:8px 4px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--rd);color:#fff;font-size:12px;margin-left:4px}
+.week{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.week b{flex:1;text-align:center;font-size:17px}
+.week button{flex:none;width:48px}
+.day{margin-bottom:14px}
+.day h3{margin:0 0 6px;font-size:15px}
+.day h3 span{color:var(--mut);font-weight:400}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
+.slot{text-align:left;padding:8px 10px;line-height:1.35}
+.slot b{display:block;font-size:16px}
+.slot i{font-style:normal;font-size:13px;color:var(--mut)}
+.slot.mine{background:var(--or);border-color:var(--or);color:#fff}.slot.mine i{color:#fff}
+.slot.full{background:var(--soft)}
+.slot.lock{background:repeating-linear-gradient(135deg,#f4f0ec 0 8px,#fff 8px 16px);color:var(--mut)}
+.slot.past{opacity:.5}
+.slot.adm.lock b::after{content:" · 잠김";font-size:13px;font-weight:400}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .grow{flex:1}
+.tag{font-size:12.5px;padding:2px 8px;border-radius:8px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.tag.o{background:var(--ors);color:var(--or)}.tag.g{background:var(--grs);color:var(--gr)}.tag.r{background:var(--rds);color:var(--rd)}.tag.b{background:var(--bls);color:var(--bl)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet[hidden]{display:none}
+.sheet .box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.sheet h3{margin:0 0 6px;font-size:19px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;z-index:30;max-width:90vw}
+.toast[hidden]{display:none}
+.err{color:var(--rd);font-size:14px;margin-top:8px;min-height:1.2em}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mut);margin:-2px 0 12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line);background:#fff}
+.legend .m::before{background:var(--or);border-color:var(--or)}.legend .f::before{background:var(--soft)}.legend .l::before{background:repeating-linear-gradient(135deg,#ddd 0 3px,#fff 3px 6px)}
+.hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.hours button{padding:6px 0;min-height:40px;font-size:14px}
+.hours button[aria-pressed=true]{background:var(--or);color:#fff;border-color:var(--or);font-weight:700}
+.center{text-align:center}
+.logo{font-size:30px;font-weight:800;color:var(--or);margin:24px 0 2px}
+a{color:var(--bl)}
+</style></head><body>
+<header><div class="in"><h1 id="htitle">압도적 국어 클리닉<small id="hsub">대치명인 분당캠퍼스 · 한장희T</small></h1><button id="hbtn" hidden>메뉴</button></div></header>
+<main id="app"><p class="mut center">불러오는 중…</p></main>
+<div class="sheet" id="sheet" hidden><div class="box" id="sbox"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const URL_='https://mushcbyzllcnjugihtxq.supabase.co';
+const KEY='sb_publishable_KcVsUn8ijMotccTpDU-yNA_gfUBh68z';
+const PHONE_DOMAIN='@phone.apdojeok.app';
+const sb=supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOW=['일','월','화','수','목','금','토'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;return addDays(x,-w)};
+const md=s=>{const d=parse(s);return `${d.getMonth()+1}/${d.getDate()}(${DOW[d.getDay()]})`};
+const hh=h=>`${pad(h)}:00`;
+const phoneFmt=p=>String(p||'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3');
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)};
+const sheet=html=>{$('#sbox').innerHTML=html;$('#sheet').hidden=false};
+const close=()=>{$('#sheet').hidden=true};
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+const busy=async(btn,fn)=>{if(btn){btn.disabled=true}try{return await fn()}finally{if(btn)btn.disabled=false}};
+
+let me=null,wk=monday(new Date()),tab='slots';
+
+/* ---------- 로그인 / 가입 ---------- */
+const loginView=()=>{
+  $('#hbtn').hidden=true;
+  app.innerHTML=`<div class="center"><div class="logo">압도적 국어</div><div class="mut">클리닉 신청 · 학습 관리</div></div>
+  <div class="card" style="margin-top:20px"><h2>로그인</h2>
+  <form id="lf"><label for="lid">휴대폰 번호 또는 이메일</label><input id="lid" autocomplete="username" inputmode="email" required>
+  <label for="lpw">비밀번호</label><input id="lpw" type="password" autocomplete="current-password" required>
+  <div class="err" id="lerr"></div><button class="pri" style="width:100%;margin-top:6px">로그인</button></form></div>
+  <div class="card center"><div class="mut">처음이신가요?</div><button id="go-su" style="width:100%;margin-top:8px">회원가입</button>
+  <p class="mut" style="margin:10px 0 0">비밀번호를 잊었다면 선생님께 말씀해 주세요.</p></div>`;
+  $('#go-su').onclick=signupView;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const id=$('#lid').value.trim(),pw=$('#lpw').value;
+    const email=id.includes('@')?id.toLowerCase():id.replace(/\D/g,'')+PHONE_DOMAIN;
+    await busy(e.submitter,async()=>{const {error}=await sb.auth.signInWithPassword({email,password:pw});
+      if(error){$('#lerr').textContent='아이디나 비밀번호를 확인해 주세요.';return}
+      await boot()})};
+};
+const signupView=()=>{
+  let role='student';
+  const draw=()=>{
+  app.innerHTML=`<div class="card"><h2>회원가입</h2><p class="mut" style="margin:0">가입 후 선생님이 승인하면 이용할 수 있어요.</p>
+  <div class="seg" style="margin-top:12px"><button type="button" data-r="student" aria-pressed="${role==='student'}">학생</button><button type="button" data-r="parent" aria-pressed="${role==='parent'}">학부모</button></div>
+  <form id="sf"><label for="sn">이름</label><input id="sn" required maxlength="20" autocomplete="name">
+  <label for="sp">휴대폰 번호 (로그인 아이디)</label><input id="sp" required inputmode="tel" placeholder="01012345678" autocomplete="tel">
+  ${role==='student'?`<div class="row"><div><label for="ssc">학교</label><input id="ssc" maxlength="30" value="분당중앙고"></div><div><label for="sg">학년</label><select id="sg"><option>예비 고2</option><option>예비 고1</option><option>예비 고3</option><option>기타</option></select></div></div>`
+  :`<label for="sc">자녀 휴대폰 번호</label><input id="sc" required inputmode="tel" placeholder="자녀가 가입한 번호">`}
+  <label for="se">이메일 (선택 · 적으면 이메일로 로그인)</label><input id="se" type="email" autocomplete="email">
+  <label for="spw">비밀번호 (6자 이상)</label><input id="spw" type="password" minlength="6" required autocomplete="new-password">
+  <label for="spw2">비밀번호 확인</label><input id="spw2" type="password" minlength="6" required autocomplete="new-password">
+  <div class="err" id="serr"></div>
+  <button class="pri" style="width:100%;margin-top:6px">가입 신청</button></form>
+  <button id="back" style="width:100%;margin-top:8px">로그인으로 돌아가기</button></div>`;
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{role=b.dataset.r;draw()});
+  $('#back').onclick=loginView;
+  $('#sf').onsubmit=async e=>{e.preventDefault();const err=$('#serr');err.textContent='';
+    if($('#spw').value!==$('#spw2').value){err.textContent='비밀번호가 서로 달라요.';return}
+    const body={role,name:$('#sn').value,phone:$('#sp').value,email:$('#se').value,password:$('#spw').value,
+      school:$('#ssc')?.value,grade:$('#sg')?.value,child_phone:$('#sc')?.value};
+    await busy(e.submitter,async()=>{
+      let r;try{r=await fetch(URL_+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)}).then(x=>x.json())}catch(x){r={error:'인터넷 연결을 확인해 주세요.'}}
+      if(r.error){err.textContent=r.error;return}
+      const email=body.email?body.email.trim().toLowerCase():body.phone.replace(/\D/g,'')+PHONE_DOMAIN;
+      await sb.auth.signInWithPassword({email,password:body.password});
+      toast('가입 신청이 끝났어요.');await boot()})};
+  };draw();
+};
+
+/* ---------- 공통 ---------- */
+const menu=()=>{
+  sheet(`<h3>${esc(me.name)}</h3><p class="mut" style="margin:0 0 12px">${me.role==='admin'?'관리자':me.role==='parent'?'학부모':'학생'} · ${esc(phoneFmt(me.phone))}</p>
+  <form id="pwf"><label for="np">새 비밀번호 (6자 이상)</label><input id="np" type="password" minlength="6" required autocomplete="new-password">
+  <button style="width:100%;margin-top:8px">비밀번호 바꾸기</button></form>
+  <button id="lo" class="dan" style="width:100%;margin-top:12px">로그아웃</button>
+  <button id="cl" style="width:100%;margin-top:8px">닫기</button>
+  <p class="mut" style="margin-top:12px">휴대폰에서 공유 → '홈 화면에 추가'를 누르면 앱처럼 쓸 수 있어요.</p>`);
+  $('#cl').onclick=close;
+  $('#lo').onclick=async()=>{await sb.auth.signOut();me=null;close();loginView()};
+  $('#pwf').onsubmit=async e=>{e.preventDefault();await busy(e.submitter,async()=>{const {error}=await sb.auth.updateUser({password:$('#np').value});
+    toast(error?'바꾸지 못했어요. 6자 이상인지 확인해 주세요.':'비밀번호를 바꿨어요.');if(!error)close()})};
+};
+$('#hbtn').onclick=menu;
+
+const pendingView=()=>{
+  const rej=me.status==='rejected';
+  app.innerHTML=`<div class="card center"><h2>${rej?'가입이 승인되지 않았어요':'승인을 기다리고 있어요'}</h2>
+  <p class="mut">${rej?'궁금한 점은 선생님께 문의해 주세요.':'선생님이 확인하면 바로 이용할 수 있어요. 승인 후 이 화면을 새로 고쳐 주세요.'}</p>
+  <p><span class="tag">${me.role==='parent'?'학부모':'학생'}</span> ${esc(me.name)} · ${esc(phoneFmt(me.phone))}</p>
+  <button id="rf" class="pri" style="width:100%">새로 고침</button></div>`;
+  $('#rf').onclick=boot;
+};
+
+const weekNav=(cb)=>{
+  const end=addDays(wk,4);
+  return `<div class="week"><button id="wp" aria-label="이전 주">‹</button><b>${wk.getMonth()+1}/${wk.getDate()} – ${end.getMonth()+1}/${end.getDate()}</b><button id="wn" aria-label="다음 주">›</button></div>`;
+};
+const bindWeek=(cb)=>{$('#wp').onclick=()=>{wk=addDays(wk,-7);cb()};$('#wn').onclick=()=>{wk=addDays(wk,7);cb()}};
+const byDay=rows=>{const m={};for(let i=0;i<5;i++)m[ymd(addDays(wk,i))]=[];rows.forEach(r=>{(m[r.day]||(m[r.day]=[])).push(r)});return m};
+
+/* ---------- 학생 ---------- */
+const studentView=async()=>{
+  const d1=ymd(wk),d2=ymd(addDays(wk,4));
+  const [{data:st},{data:rows,error}]=await Promise.all([sb.from('settings').select('notice').single(),sb.rpc('get_slots',{d1,d2})]);
+  if(error){app.innerHTML=`<div class="card">시간표를 불러오지 못했어요. <button id="rt">다시 시도</button></div>`;$('#rt').onclick=studentView;return}
+  const {data:up}=await sb.rpc('get_slots',{d1:ymd(new Date()),d2:ymd(addDays(new Date(),60))});
+  const mine=(up||[]).filter(r=>r.mine&&!r.past);
+  const days=byDay(rows||[]);
+  for(const d in days){const rs=days[d];if(rs.length&&rs.every(r=>r.past&&!r.mine))delete days[d];else days[d]=rs.filter(r=>!r.past||r.mine)}
+  app.innerHTML=`${st?.notice?`<div class="card" style="background:var(--ors);border-color:var(--ors)">${esc(st.notice)}</div>`:''}
+  <div class="card"><h2>내 클리닉</h2>${mine.length?`<ul class="list">${mine.map(r=>`<li><span class="grow"><b>${md(r.day)}</b> ${hh(r.hour)}–${hh(r.hour+1)}</span><button class="dan" data-c="${r.id}">취소</button></li>`).join('')}</ul>`:'<p class="mut" style="margin:0">신청한 클리닉이 없어요. 아래에서 시간을 골라 주세요.</p>'}</div>
+  <div class="card"><h2>클리닉 신청</h2>${weekNav()}
+  <div class="legend"><span>신청 가능</span><span class="m">내 신청</span><span class="f">마감</span><span class="l">잠김</span></div>
+  ${Object.keys(days).length?'':'<p class="mut">이번 주는 남은 시간이 없어요. 다음 주를 확인해 주세요.</p>'}${Object.entries(days).map(([d,rs])=>`<div class="day"><h3>${md(d)}</h3>${rs.length?`<div class="slots">${rs.map(r=>{
+    const full=r.booked>=r.capacity,cls=r.mine?'mine':!r.is_open?'lock':full?'full':'';
+    const txt=r.past?'지난 시간':r.mine?'신청함 · 눌러서 취소':!r.is_open?'잠김':full?'마감':`${r.capacity-r.booked}자리 남음`;
+    return `<button class="slot ${cls}${r.past?' past':''}" data-s="${r.id}" ${r.past||(!r.mine&&(!r.is_open||full))?'disabled':''}><b>${hh(r.hour)}</b><i>${txt}</i></button>`}).join('')}</div>`:'<p class="mut" style="margin:0">열린 시간이 없어요.</p>'}</div>`).join('')}
+  <button id="rf" style="width:100%">새로 고침</button></div>`;
+  bindWeek(studentView);$('#rf').onclick=studentView;
+  const all=[...(rows||[]),...(up||[])];
+  const act=(id)=>{const r=all.find(x=>x.id==id);if(!r)return;
+    sheet(`<h3>${md(r.day)} ${hh(r.hour)}–${hh(r.hour+1)}</h3><p class="mut">${r.mine?'이 클리닉 신청을 취소할까요?':'이 시간에 클리닉을 신청할까요?'}</p>
+    <div class="row"><button id="no">닫기</button><button id="yes" class="${r.mine?'dan':'pri'}">${r.mine?'신청 취소':'신청하기'}</button></div>`);
+    $('#no').onclick=close;
+    $('#yes').onclick=e=>busy(e.currentTarget,async()=>{const {data,error}=await sb.rpc(r.mine?'cancel_slot':'book_slot',{p_slot:r.id});
+      close();toast(error?'처리하지 못했어요. 다시 시도해 주세요.':data==='ok'?(r.mine?'신청을 취소했어요.':'신청했어요.'):data);studentView()})};
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>act(b.dataset.s));
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>act(b.dataset.c));
+};
+
+/* ---------- 학부모 ---------- */
+const parentView=async()=>{
+  const [{data:kids},{data:bk,error}]=await Promise.all([sb.from('profiles').select('name,school,grade').eq('id',me.child_id),sb.rpc('child_bookings')]);
+  const kid=kids?.[0];
+  if(error||!kid){app.innerHTML=`<div class="card">자녀 정보를 불러오지 못했어요. 선생님께 문의해 주세요. <button id="rt">다시 시도</button></div>`;$('#rt').onclick=parentView;return}
+  const up=(bk||[]).filter(b=>!b.past).reverse(),past=(bk||[]).filter(b=>b.past);
+  const att=b=>b.attended===true?'<span class="tag g">출석</span>':b.attended===false?'<span class="tag r">결석</span>':'<span class="tag">확인 전</span>';
+  app.innerHTML=`<div class="card"><h2>${esc(kid.name)} 학생</h2><p class="mut" style="margin:0">${esc(kid.school||'')} ${esc(kid.grade||'')}</p></div>
+  <div class="card"><h2>신청한 클리닉</h2>${up.length?`<ul class="list">${up.map(b=>`<li><span class="grow"><b>${md(b.day)}</b> ${hh(b.hour)}–${hh(b.hour+1)}</span><span class="tag o">예정</span></li>`).join('')}</ul>`:'<p class="mut" style="margin:0">예정된 클리닉이 없어요.</p>'}</div>
+  <div class="card"><h2>지난 클리닉</h2>${past.length?`<p class="mut" style="margin:0 0 4px">출석 ${past.filter(b=>b.attended===true).length}회 · 결석 ${past.filter(b=>b.attended===false).length}회</p><ul class="list">${past.map(b=>`<li><span class="grow"><b>${md(b.day)}</b> ${hh(b.hour)}</span>${att(b)}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">아직 기록이 없어요.</p>'}</div>
+  <button id="rf" style="width:100%">새로 고침</button>`;
+  $('#rf').onclick=parentView;
+};
+
+/* ---------- 관리자 ---------- */
+const adminView=async()=>{
+  const {count}=await sb.from('profiles').select('id',{count:'exact',head:true}).eq('status','pending');
+  app.innerHTML=`<div class="tabs" role="tablist">${[['slots','시간표'],['roster','명단'],['members','회원'+(count?`<span class="badge">${count}</span>`:'')],['set','설정']].map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${v}</button>`).join('')}</div><div id="pane"></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminView()});
+  ({slots:aSlots,roster:aRoster,members:aMembers,set:aSet})[tab]();
+};
+const aSlots=async()=>{
+  const p=$('#pane');const d1=ymd(wk),d2=ymd(addDays(wk,4));
+  const {data:rows}=await sb.rpc('get_slots',{d1,d2});
+  const days=byDay(rows||[]);const has=(rows||[]).length;
+  p.innerHTML=`<div class="card">${weekNav()}
+  <div class="row" style="margin-bottom:12px"><button id="fill" class="pri">${has?'빠진 시간 칸 채우기':'이 주 시간 칸 만들기'}</button><button id="lockall">전체 잠그기</button><button id="openall">전체 풀기</button></div>
+  <p class="mut" style="margin:-4px 0 10px">칸을 누르면 잠금·정원·신청자를 관리할 수 있어요. 기본 시간대는 설정에서 바꿔요.</p>
+  ${Object.entries(days).map(([d,rs])=>`<div class="day"><h3>${md(d)}</h3>${rs.length?`<div class="slots">${rs.map(r=>`<button class="slot adm ${r.is_open?'':'lock'}${r.booked>=r.capacity?' full':''}${r.past?' past':''}" data-s="${r.id}"><b>${hh(r.hour)}</b><i>${r.booked}/${r.capacity}명</i></button>`).join('')}</div>`:'<p class="mut" style="margin:0">시간 칸이 없어요.</p>'}</div>`).join('')}</div>`;
+  bindWeek(aSlots);
+  $('#fill').onclick=e=>busy(e.currentTarget,async()=>{const {data,error}=await sb.rpc('admin_fill_week',{monday:d1});toast(error?'만들지 못했어요.':`${data}칸을 만들었어요.`);aSlots()});
+  const setAll=open=>async e=>busy(e.currentTarget,async()=>{const {error}=await sb.from('slots').update({is_open:open}).gte('day',d1).lte('day',d2);toast(error?'바꾸지 못했어요.':open?'이 주를 모두 열었어요.':'이 주를 모두 잠갔어요.');aSlots()});
+  $('#lockall').onclick=setAll(false);$('#openall').onclick=setAll(true);
+  p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>slotSheet(rows.find(r=>r.id==b.dataset.s)));
+};
+const slotSheet=async r=>{
+  const {data:ro}=await sb.rpc('admin_roster',{d1:r.day,d2:r.day});
+  const list=(ro||[]).filter(x=>x.slot_id==r.id);
+  const draw=()=>{sheet(`<h3>${md(r.day)} ${hh(r.hour)}–${hh(r.hour+1)}</h3>
+  <div class="row" style="margin:8px 0"><button id="tg" class="${r.is_open?'':'pri'}">${r.is_open?'이 시간 잠그기':'이 시간 풀기'}</button>
+  <div class="row" style="flex:1 1 160px;flex-wrap:nowrap"><label for="cap" style="margin:0;white-space:nowrap">정원</label><input id="cap" type="number" min="1" max="50" value="${r.capacity}" style="width:80px"><button id="sv">저장</button></div></div>
+  <h3 style="font-size:16px;margin-top:14px">신청자 ${list.length}명</h3>
+  ${list.length?`<ul class="list">${list.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.school||'')} ${esc(x.grade||'')}</span></span>
+   <button data-a="${x.booking_id}" data-v="true" class="${x.attended===true?'pri':''}" style="min-height:38px;padding:4px 10px">출석</button><button data-a="${x.booking_id}" data-v="false" class="${x.attended===false?'dan':''}" style="min-height:38px;padding:4px 10px">결석</button><button data-x="${x.booking_id}" style="min-height:38px;padding:4px 10px" aria-label="신청 삭제">✕</button></li>`).join('')}</ul>`:'<p class="mut">아직 신청자가 없어요.</p>'}
+  <div class="row" style="margin-top:12px"><button id="del" class="dan">이 시간 칸 삭제</button><button id="cl">닫기</button></div>`);
+  $('#cl').onclick=()=>{close();aSlots()};
+  $('#tg').onclick=e=>busy(e.currentTarget,async()=>{const {error}=await sb.from('slots').update({is_open:!r.is_open}).eq('id',r.id);if(!error){r.is_open=!r.is_open;toast(r.is_open?'열었어요.':'잠갔어요.')}draw()});
+  $('#sv').onclick=e=>busy(e.currentTarget,async()=>{const c=Math.max(1,Math.min(50,+$('#cap').value||1));const {error}=await sb.from('slots').update({capacity:c}).eq('id',r.id);if(!error){r.capacity=c;toast('정원을 바꿨어요.')}else toast('바꾸지 못했어요.')});
+  $('#del').onclick=e=>{if(e.currentTarget.dataset.ok!=='1'){e.currentTarget.dataset.ok='1';e.currentTarget.textContent=list.length?`신청자 ${list.length}명도 지워져요. 삭제?`:'한 번 더 누르면 삭제';return}
+    busy(e.currentTarget,async()=>{await sb.from('slots').delete().eq('id',r.id);close();toast('삭제했어요.');aSlots()})};
+  document.querySelectorAll('#sbox [data-a]').forEach(b=>b.onclick=()=>busy(b,async()=>{const v=b.dataset.v==='true';const x=list.find(y=>y.booking_id==b.dataset.a);const nv=x.attended===v?null:v;
+    const {error}=await sb.from('bookings').update({attended:nv}).eq('id',x.booking_id);if(!error)x.attended=nv;draw()}));
+  document.querySelectorAll('#sbox [data-x]').forEach(b=>b.onclick=()=>busy(b,async()=>{await sb.from('bookings').delete().eq('id',b.dataset.x);const i=list.findIndex(y=>y.booking_id==b.dataset.x);list.splice(i,1);toast('신청을 지웠어요.');draw()}));
+  };draw();
+};
+const aRoster=async()=>{
+  const p=$('#pane');const d1=ymd(wk),d2=ymd(addDays(wk,4));
+  const {data:ro}=await sb.rpc('admin_roster',{d1,d2});
+  const g={};(ro||[]).forEach(x=>{const k=x.day+'|'+x.hour;(g[k]||(g[k]=[])).push(x)});
+  p.innerHTML=`<div class="card">${weekNav()}${Object.keys(g).length?Object.entries(g).map(([k,xs])=>{const [d,h]=k.split('|');
+    return `<div class="day"><h3>${md(d)} ${hh(+h)} <span>${xs.length}명</span></h3><ul class="list">${xs.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.grade||'')}</span></span>${x.attended===true?'<span class="tag g">출석</span>':x.attended===false?'<span class="tag r">결석</span>':''}<a href="tel:${esc(x.phone)}" class="mut">${esc(phoneFmt(x.phone))}</a></li>`).join('')}</ul></div>`}).join(''):'<p class="mut">이 주에는 신청자가 없어요.</p>'}</div>`;
+  bindWeek(aRoster);
+};
+const aMembers=async()=>{
+  const p=$('#pane');
+  const {data:all}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+  const rows=all||[];const pend=rows.filter(r=>r.status==='pending');
+  const byId=Object.fromEntries(rows.map(r=>[r.id,r]));
+  const rl=r=>r.role==='admin'?'<span class="tag b">관리자</span>':r.role==='parent'?'<span class="tag o">학부모</span>':'<span class="tag">학생</span>';
+  const info=r=>r.role==='parent'?`자녀 ${esc(r.child_id&&byId[r.child_id]?byId[r.child_id].name:phoneFmt(r.child_phone))}`:esc(`${r.school||''} ${r.grade||''}`);
+  let q='';
+  const draw=()=>{const act=rows.filter(r=>r.status!=='pending'&&(!q||r.name.includes(q)||r.phone.includes(q.replace(/\D/g,'')||'@@')));
+  p.innerHTML=`<div class="card"><h2>승인 대기 ${pend.length}명</h2>${pend.length?`<ul class="list">${pend.map(r=>`<li><span class="grow">${rl(r)} <b>${esc(r.name)}</b><br><span class="mut">${esc(phoneFmt(r.phone))} · ${info(r)}</span></span><button data-ap="${r.id}" class="pri">승인</button><button data-rj="${r.id}">거절</button></li>`).join('')}</ul>`:'<p class="mut" style="margin:0">새 가입 신청이 없어요.</p>'}</div>
+  <div class="card"><h2>회원 ${act.length}명</h2><input id="q" placeholder="이름이나 번호로 찾기" value="${esc(q)}" style="margin-bottom:6px">
+  <ul class="list">${act.map(r=>`<li><span class="grow">${rl(r)} <b>${esc(r.name)}</b> ${r.status==='rejected'?'<span class="tag r">거절됨</span>':''}<br><span class="mut">${esc(phoneFmt(r.phone))} · ${info(r)}</span></span>${r.role!=='admin'?`<button data-m="${r.id}" style="min-height:38px">관리</button>`:''}</li>`).join('')}</ul></div>`;
+  const qi=$('#q');qi.oninput=()=>{q=qi.value.trim();const pos=qi.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)};
+  p.querySelectorAll('[data-ap],[data-rj]').forEach(b=>b.onclick=()=>busy(b,async()=>{const ok=!!b.dataset.ap;const {data,error}=await sb.rpc('admin_approve',{p_id:b.dataset.ap||b.dataset.rj,ok});
+    toast(error?'처리하지 못했어요.':data==='ok'?(ok?'승인했어요.':'거절했어요.'):data);if(data==='ok')adminView()}));
+  p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>memberSheet(byId[b.dataset.m]));
+  };draw();
+};
+const adminFn=async body=>{const {data:{session}}=await sb.auth.getSession();
+  try{return await fetch(URL_+'/functions/v1/admin-user',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify(body)}).then(x=>x.json())}catch(e){return {error:'인터넷 연결을 확인해 주세요.'}}};
+const memberSheet=r=>{
+  sheet(`<h3>${esc(r.name)}</h3><p class="mut" style="margin:0">${esc(phoneFmt(r.phone))} · 로그인 ${esc(r.login.endsWith(PHONE_DOMAIN)?'휴대폰 번호':r.login)}</p>
+  <form id="rpf"><label for="rp">임시 비밀번호로 바꾸기</label><div class="row" style="flex-wrap:nowrap"><input id="rp" minlength="6" required placeholder="6자 이상"><button>변경</button></div></form>
+  <div class="row" style="margin-top:14px">${r.status==='approved'?'<button id="sus">승인 취소(대기로)</button>':'<button id="apv" class="pri">승인</button>'}<button id="dl" class="dan">회원 삭제</button></div>
+  <button id="cl" style="width:100%;margin-top:10px">닫기</button>`);
+  $('#cl').onclick=close;
+  $('#rpf').onsubmit=async e=>{e.preventDefault();await busy(e.submitter,async()=>{const x=await adminFn({action:'reset_password',user_id:r.id,password:$('#rp').value});toast(x.error||'비밀번호를 바꿨어요. 학생에게 알려 주세요.')})};
+  const sus=$('#sus');if(sus)sus.onclick=()=>busy(sus,async()=>{await sb.from('profiles').update({status:'pending'}).eq('id',r.id);close();toast('대기로 돌렸어요.');adminView()});
+  const apv=$('#apv');if(apv)apv.onclick=()=>busy(apv,async()=>{const {data}=await sb.rpc('admin_approve',{p_id:r.id,ok:true});close();toast(data==='ok'?'승인했어요.':data);adminView()});
+  $('#dl').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='신청 기록까지 지워져요. 삭제?';return}
+    busy(b,async()=>{const x=await adminFn({action:'delete_user',user_id:r.id});close();toast(x.error||'삭제했어요.');adminView()})};
+};
+const aSet=async()=>{
+  const p=$('#pane');const {data:s}=await sb.from('settings').select('*').single();
+  let hours=new Set(s?.hours||[]);
+  p.innerHTML=`<div class="card"><h2>기본 시간대</h2><p class="mut" style="margin:0 0 8px">'시간 칸 만들기'를 누를 때 평일마다 이 시간들이 만들어져요. 한 칸은 1시간이에요.</p>
+  <div class="hours" id="hrs">${Array.from({length:15},(_,i)=>i+9).map(h=>`<button data-h="${h}" aria-pressed="${hours.has(h)}">${h}시</button>`).join('')}</div>
+  <label for="dc">기본 정원</label><input id="dc" type="number" min="1" max="50" value="${s?.capacity||4}">
+  <label for="nt">학생 화면 공지 (비우면 안 보여요)</label><input id="nt" maxlength="200" value="${esc(s?.notice||'')}">
+  <button id="ss" class="pri" style="width:100%;margin-top:12px">저장</button></div>
+  <div class="card"><h2>학생에게 알려 줄 것</h2><p class="mut" style="margin:0">이 페이지 주소를 보내 주세요. 학생과 학부모가 '회원가입'으로 신청하면 '회원' 탭에 승인 대기로 올라와요. 학부모는 자녀가 가입한 휴대폰 번호로 연결되니, 학생을 먼저 승인해 주세요.</p></div>`;
+  p.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=+b.dataset.h;hours.has(h)?hours.delete(h):hours.add(h);b.setAttribute('aria-pressed',hours.has(h))});
+  $('#ss').onclick=e=>busy(e.currentTarget,async()=>{const {error}=await sb.from('settings').update({hours:[...hours].sort((a,b)=>a-b),capacity:Math.max(1,Math.min(50,+$('#dc').value||4)),notice:$('#nt').value.trim()}).eq('id',1);toast(error?'저장하지 못했어요.':'저장했어요.')});
+};
+
+/* ---------- 시작 ---------- */
+const boot=async()=>{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){loginView();return}
+  const {data,error}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+  if(error||!data){app.innerHTML=`<div class="card center"><p>회원 정보를 찾지 못했어요.</p><button id="lo">로그아웃</button></div>`;$('#lo').onclick=async()=>{await sb.auth.signOut();loginView()};return}
+  me=data;$('#hbtn').hidden=false;
+  $('#hsub').textContent=`${me.name} · ${me.role==='admin'?'관리자':me.role==='parent'?'학부모':'학생'}`;
+  if(me.status!=='approved'){pendingView();return}
+  if(me.role==='admin')adminView();else if(me.role==='parent')parentView();else studentView();
+};
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){me=null;$('#hsub').textContent='대치명인 분당캠퍼스 · 한장희T'}});
+boot();
+}
+</script>
+</body></html>
