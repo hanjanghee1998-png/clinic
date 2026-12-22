@@ -400,7 +400,7 @@ const setNav=on=>{const n=$('#bnav');n.hidden=!on;document.body.classList.toggle
   n.innerHTML=items.map(([k,v])=>`<button data-u="${k}" aria-selected="${utab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${v}</button>`).join('');
   n.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{utab=b.dataset.u;window.scrollTo(0,0);userHome()})};
 const addNav=()=>setNav(true);
-const userHome=async()=>{loadAlerts();try{const {data}=await sb.rpc('reports_open');repOpen=data===true}catch(e){}if(utab==='report'&&!repOpen)utab='home';
+const userHome=async()=>{loadAlerts();try{const [{data},{count}]=await Promise.all([sb.rpc('reports_open'),me.role==='parent'?sb.from('sent_reports').select('id',{count:'exact',head:true}):{count:0}]);repLive=data===true;repOpen=me.role==='parent'&&(repLive||count>0)}catch(e){}if(utab==='report'&&!repOpen)utab='home';
   ({home:homeView,clinic:me.role==='parent'?parentView:studentView,video:me.role==='parent'?parentVideos:studentVideos,quiz:studentQuiz,qna:studentQna,report:parentReport})[utab]()};
 const homeView=async()=>{
   const kid=me.role==='parent';let name=me.name,sub=`${me.school||''} ${me.grade||''}`,next=[],vids=[],doneN=0;
@@ -581,10 +581,11 @@ const upPics=async(files,dir,tick)=>{const out=[];for(let i=0;i<files.length;i++
   const path=`${dir}/${Date.now()}-${Math.random().toString(36).slice(2,10)}.jpg`;const {error}=await sb.storage.from('notes').upload(path,blob,{contentType:'image/jpeg'});if(error)throw new Error('사진을 올리지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');out.push(path)}return out};
 
 /* ---------- 알림 ---------- */
+let repLive=false;
 let alertsL=[];const when=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const loadAlerts=async()=>{if(!me||me.status!=='approved')return;const {data}=await sb.from('alerts').select('*').order('id',{ascending:false}).limit(50);if(!data)return;alertsL=data;const n=data.filter(x=>!x.read_at).length,b=$('#belln');b.hidden=!n;b.textContent=n>49?'49+':n};
 const goTab=async t=>{if(!me)return;if(me.role==='admin'){tab=['notes','qna'].includes(t)?t:tab;adminView();return}
-  const m=t.match(/^v:(\d+)$/);utab=t==='qna'&&me.role==='student'?'qna':'home';await userHome();if(m)location.hash='v-'+m[1]};
+  const m=t.match(/^v:(\d+)$/);utab=t==='qna'&&me.role==='student'?'qna':t==='report'&&me.role==='parent'?'report':'home';await userHome();if(m)location.hash='v-'+m[1]};
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const pushSub=async()=>{try{const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch(e){return null}};
 const pushState=async()=>{if(window.__DEMO)return 'demo';if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return isIOS?'ios':'none';if(Notification.permission==='denied')return 'denied';return Notification.permission==='granted'&&await pushSub()?'on':'off'};
@@ -672,9 +673,36 @@ const quizAdmin=async q=>{const {data}=await sb.rpc('admin_quiz_detail',{p_quiz:
   const wr=Array.from({length:q.total},(_,i)=>({n:i+1,c:C[i]||'',w:sub.filter(x=>x.wrong.includes(i+1)).length})).filter(x=>x.w).sort((a,b)=>b.w-a.w||a.n-b.n);
   sheet(`<h3>${esc(q.title)}</h3><p class="mut" style="margin:0">제출 ${n} / ${L.length}명</p>
   <h3 style="font-size:16px;margin-top:14px">많이 틀린 문항</h3>${wr.length?`<ul class="list">${wr.slice(0,8).map(x=>`<li><b>${x.n}번</b><span class="grow">${esc(x.c)}</span><span class="tag r">${n}명 중 ${x.w}명</span></li>`).join('')}</ul>`:`<p class="mut" style="margin:0">${n?'틀린 문항이 없어요.':'아직 제출한 학생이 없어요.'}</p>`}
-  <h3 style="font-size:16px;margin-top:14px">학생별 결과</h3>${L.length?`<ul class="list">${L.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.school||'')} ${esc(x.grade||'')}</span>${x.first_score!=null&&x.wrong.length?`<br><span class="mut" style="font-size:13px">틀림 ${x.wrong.map(k=>k+'번').join(', ')}</span>`:''}</span>${x.first_score==null?'<span class="tag r">미제출</span>':`<b>${x.first_score}/${q.total}</b>${x.second_score!=null?`<span class="tag g">재도전 ${x.second_score}</span>`:''}<button data-rs="${x.student_id}" style="min-height:36px;padding:4px 8px;font-size:13px">초기화</button>`}</li>`).join('')}</ul>`:'<p class="mut">대상 학생이 없어요.</p>'}
+  <h3 style="font-size:16px;margin-top:14px">학생별 결과</h3>${L.length?`<ul class="list">${L.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.school||'')} ${esc(x.grade||'')}</span>${x.first_score!=null&&x.wrong.length?`<br><span class="mut" style="font-size:13px">틀림 ${x.wrong.map(k=>k+'번').join(', ')}</span>`:''}</span>${x.first_score==null?'<span class="tag r">미제출</span>':`<b>${x.first_score}/${q.total}</b>${x.second_score!=null?`<span class="tag g">재도전 ${x.second_score}</span>`:''}<button data-rp="${x.student_id}" class="pri" style="min-height:38px;padding:4px 12px;font-size:14px">리포트</button>`}</li>`).join('')}</ul>`:'<p class="mut">대상 학생이 없어요.</p>'}
   <button id="cl" style="width:100%;margin-top:10px">닫기</button>`);$('#cl').onclick=()=>{close();aQuiz()};
-  document.querySelectorAll('#sbox [data-rs]').forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='제출 지우기?';return}busy(b,async()=>{const {error}=await sb.from('quiz_subs').delete().eq('quiz_id',q.id).eq('student_id',b.dataset.rs);toast(error?'지우지 못했어요.':'제출 기록을 지웠어요. 다시 낼 수 있어요.');quizAdmin(q)})})};
+  document.querySelectorAll('#sbox [data-rp]').forEach(b=>b.onclick=()=>busy(b,()=>quizReport(q,L.find(x=>x.student_id===b.dataset.rp))))};
+/* 리포트 보내기: 학부모 앱, 카톡·문자 공유, 인쇄 */
+const sendUI=`<label for="rm">선생님 한마디 <span class="mut">· 선택, 보내는 리포트에 같이 들어가요</span></label><textarea id="rm" class="ta" maxlength="400" style="min-height:76px"></textarea>
+  <button id="sp" class="pri" style="width:100%;margin-top:10px">학부모 앱으로 보내기</button><p class="mut" id="sph" style="margin:4px 0 0;font-size:13px"></p><div class="row" style="margin-top:8px"><button id="sk">카톡·문자로 공유</button><button id="pr">인쇄 · PDF 저장</button></div>`;
+const withMsg=(html,m)=>m?html.replace(/<\/div>\s*$/,`<h3>선생님 한마디</h3><p class="qtx" style="margin:0">${esc(m)}</p></div>`):html;
+const bindSend=async(sid,title,html,text)=>{const msg=()=>$('#rm').value.trim();$('#pr').onclick=()=>printReport(withMsg(html,msg()));
+  $('#sk').onclick=async()=>{const t=text+(msg()?`\n\n선생님 한마디\n${msg()}`:'');if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(t);toast('리포트 글을 복사했어요. 카톡이나 문자에 붙여 넣으세요.')}catch(e){toast('이 브라우저에서는 공유할 수 없어요. PDF로 저장해 보내 주세요.')}};
+  const b=$('#sp');b.disabled=true;const [{data:ps},{data:old}]=await Promise.all([sb.from('profiles').select('id,name').eq('role','parent').eq('status','approved').eq('child_id',sid),sb.from('sent_reports').select('id,title,created_at').eq('student_id',sid).order('id',{ascending:false})]);if(!document.body.contains(b))return;
+  const P=ps||[],prev=(old||[]).find(x=>x.title===title);if(!P.length){$('#sph').textContent='연결된 학부모 계정이 없어요. 학부모가 앱에 가입하면 보낼 수 있어요. 지금은 카톡·문자나 PDF로 보내 주세요.';return}
+  b.disabled=false;$('#sph').textContent=`받는 분: ${P.map(x=>x.name).join(', ')}${prev?` · ${when(prev.created_at)}에 이미 보냈어요`:''}`;
+  b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=`${P.map(x=>x.name).join(', ')}께 보낼까요? 한 번 더 누르세요`;return}
+    busy(b,async()=>{const {error}=await sb.from('sent_reports').insert({student_id:sid,title,html:withMsg(html,msg())});if(error){toast('보내지 못했어요. 다시 시도해 주세요.');return}b.dataset.ok='';b.textContent='학부모 앱으로 보내기';$('#sph').textContent='방금 보냈어요.';toast('학부모 앱으로 보냈어요.')})}};
+/* 과제 1회분 약식 리포트 */
+const quizReport=async(q,x)=>{const [{data:s},{data:k}]=await Promise.all([sb.from('quiz_subs').select('*').eq('quiz_id',q.id).eq('student_id',x.student_id).maybeSingle(),sb.from('quiz_keys').select('answers').eq('quiz_id',q.id).single()]);
+  if(!s||!k){toast('리포트를 불러오지 못했어요.');return}
+  const K=k.answers,C=q.concepts||[],w1=K.map((v,i)=>s.first[i]===v?0:i+1).filter(Boolean),w2=s.second?w1.filter(n=>s.second[n-1]!==K[n-1]):null,pct=Math.round(s.first_score/q.total*100);
+  const by={};C.forEach((c,i)=>{if(c)(by[c]||(by[c]=[])).push(i+1)});const E=Object.entries(by),weak=E.map(([c,ns])=>({c,n:ns.length,w:ns.filter(n=>w1.includes(n))})).filter(e=>e.w.length).sort((a,b)=>b.w.length/b.n-a.w.length/a.n||b.w.length-a.w.length),good=E.filter(([,ns])=>!ns.some(n=>w1.includes(n))).map(([c])=>c);
+  const st=n=>!w2?'<span class="tag o">다시 풀기 전</span>':w2.includes(n)?'<span class="tag r">다시 틀림</span>':'<span class="tag g">다시 풀어 맞힘</span>';
+  const sum=!w1.length?`${q.total}문항을 모두 처음에 맞혔습니다.`:`${q.total}문항 가운데 ${s.first_score}문항을 처음에 맞혔습니다. `+(!w2?`틀린 ${w1.length}문항은 아직 다시 풀지 않았습니다.`:!w2.length?`틀린 ${w1.length}문항은 다시 풀어 모두 맞혔습니다.`:w2.length===w1.length?`틀린 ${w1.length}문항은 다시 풀었지만 아직 맞히지 못해 설명이 더 필요합니다.`:`틀린 ${w1.length}문항 중 ${w1.length-w2.length}문항은 다시 풀어 맞혔고, ${w2.length}문항은 설명이 더 필요합니다.`);
+  const html=`<div class="rep"><p class="mut" style="margin:0">압도적 국어 · PCC</p><h2 style="margin:2px 0">${esc(q.title)} 리포트</h2><p class="mut" style="margin:0">${esc(x.name)} · ${esc(x.school||'')} ${esc(x.grade||'')} · ${new Date(s.first_at||Date.now()).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})} 제출</p>
+  <div class="big" style="margin:10px 0 0">${s.first_score} / ${q.total}</div><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:8px 0 0">${sum}</p>
+  ${weak.length?`<h3>보완할 개념</h3><ul class="list">${weak.map(e=>`<li><span class="grow"><b>${esc(e.c)}</b><br><span class="mut" style="font-size:13px">${e.n}문항 중 ${e.w.length}문항 틀림</span></span><span>${e.w.map(n=>`<span style="display:block;text-align:right;font-size:13px;margin:2px 0">${n}번 ${st(n)}</span>`).join('')}</span></li>`).join('')}</ul>`:w1.length?`<h3>틀린 문항</h3><p style="margin:0">${w1.map(n=>`${n}번 ${st(n)}`).join(' ')}</p>`:''}
+  ${good.length?`<h3>잘 이해한 개념</h3><p style="margin:0;font-size:14px">${good.map(esc).join(', ')}</p>`:''}</div>`;
+  const text=[`[압도적 국어 · PCC] ${q.title} 리포트`,x.name,'',`점수 ${s.first_score} / ${q.total}`,sum,...(weak.length?['',`보완할 개념: ${weak.map(e=>e.c).join(', ')}`]:[]),...(good.length?[`잘 이해한 개념: ${good.join(', ')}`]:[])].join('\n');
+  sheet(`${html}${sendUI}<div class="row" style="margin-top:8px"><button id="bk">학생 목록으로</button><button id="rs" class="dan">제출 기록 초기화</button></div>`);$('#sbox').scrollTop=0;
+  $('#bk').onclick=()=>quizAdmin(q);bindSend(x.student_id,q.title+' 리포트',html,text);
+  $('#rs').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='점수가 지워지고 다시 내야 해요. 초기화?';return}busy(b,async()=>{const {error}=await sb.from('quiz_subs').delete().eq('quiz_id',q.id).eq('student_id',x.student_id);toast(error?'지우지 못했어요.':'제출 기록을 지웠어요. 다시 낼 수 있어요.');quizAdmin(q)})}};
 const quizEdit=async(q,sch)=>{let key='';if(q){const {data}=await sb.from('quiz_keys').select('answers').eq('quiz_id',q.id).single();key=(data?.answers||[]).join('')}
   sheet(`<h3>${q?'과제 수정':'새 과제 만들기'}</h3><form id="qf"><label for="qw">주차</label><select id="qw">${Array.from({length:11},(_,i)=>`<option value="${i}" ${i===(q?q.week:1)?'selected':''}>${i?i+'주차':'기타'}</option>`).join('')}</select>
   <label for="qt">제목</label><input id="qt" maxlength="80" required value="${esc(q?.title||'')}" placeholder="예: 문법 교재 1주차 과제">
@@ -705,8 +733,10 @@ const reportHTML=(p,sc,sm,qz=[],cs=[],nt=[])=>{const done=qz.filter(q=>q.first_s
   <h3>클리닉과 영상</h3><ul class="list"><li><span class="grow">클리닉 출석</span><b>${sm?`${sm.attended}회`:'-'}</b>${sm&&sm.absent?`<span class="tag r">결석 ${sm.absent}회</span>`:''}</li><li><span class="grow">영상 시청 완료</span><b>${sm?`${sm.videos_done} / ${sm.videos_total}편`:'-'}</b></li>${nt.map(x=>`<li><span class="grow">영상 보강 · ${esc(x.title)}</span>${x.status==='ok'?'<span class="tag g">필기 확인 완료</span>':x.status==='sent'?'<span class="tag o">필기 제출</span>':'<span class="tag r">필기 미제출</span>'}</li>`).join('')}</ul></div>`};
 const printReport=html=>{$('#print').innerHTML=`<div class="card">${html}</div>`;try{window.print()}catch(e){toast('인쇄를 열지 못했어요.')}};
 const reportSheet=async p=>{const id=p.student_id||p.id;const [{data:sc},{data:sm},{data:qz},{data:cs},{data:nt}]=await Promise.all([sb.from('scores').select('*').eq('student_id',id),sb.rpc('student_summary',{p_student:id}),sb.rpc('student_quizzes',{p_student:id}),sb.rpc('student_concepts',{p_student:id}),sb.rpc('student_notes',{p_student:id})]);
-  const html=reportHTML(p,sc,(sm||[])[0],qz||[],cs||[],nt||[]);sheet(`${html}<div class="row" style="margin-top:14px"><button id="pr" class="pri">인쇄 · PDF 저장</button><button id="cl">닫기</button></div>`);
-  $('#cl').onclick=close;$('#pr').onclick=()=>printReport(html)};
+  const html=reportHTML(p,sc,(sm||[])[0],qz||[],cs||[],nt||[]);const S=sc||[],lw=S.length?Math.max(...S.map(r=>r.week)):0,t1=(lw?`${lw}주차까지 `:'')+'성취 점검 리포트',dn=(qz||[]).filter(x=>x.first_score!=null),wk2=(cs||[]).filter(c=>c.correct<c.total).slice(0,6),m1=(sm||[])[0];
+  const av=AREAS.map(([k,t])=>[t,avg(S,k)]).filter(x=>x[1]!=null).map(x=>`${x[0]} ${x[1]}점`);
+  const text=[`[압도적 국어 · PCC] ${t1}`,p.name,'',...(av.length?[`영역별 평균: ${av.join(', ')}`]:[]),...dn.map(x=>`${x.title}: ${x.first_score}/${x.total}`),...(wk2.length?[`보완할 개념: ${wk2.map(c=>c.concept).join(', ')}`]:[]),...(m1?[`클리닉 출석 ${m1.attended}회 · 영상 시청 완료 ${m1.videos_done}/${m1.videos_total}편`]:[])].join('\n');
+  sheet(`${html}${sendUI}<button id="cl" style="width:100%;margin-top:8px">닫기</button>`);$('#cl').onclick=close;bindSend(id,t1,html,text)};
 const aStu=async()=>{
   const p=$('#pane');const {data:ov,error}=await sb.rpc('admin_students_overview');
   if(error){p.innerHTML='<div class="card">불러오지 못했어요.</div>';return}
@@ -735,9 +765,13 @@ const aStu=async()=>{
       if(!rows.length){toast('입력한 점수가 없어요.');return}
       const {error}=await sb.from('scores').upsert(rows,{onConflict:'student_id,week'});toast(error?'저장하지 못했어요.':`${w}주차 점수 ${rows.length}명을 저장했어요.`)})};
   draw()};
-const parentReport=async()=>{const [{data:k},{data:sc},{data:sm},{data:qz},{data:cs},{data:nt}]=await Promise.all([sb.from('profiles').select('name,school,grade').eq('id',me.child_id),sb.from('scores').select('*').eq('student_id',me.child_id),sb.rpc('student_summary',{p_student:me.child_id}),sb.rpc('student_quizzes',{p_student:me.child_id}),sb.rpc('student_concepts',{p_student:me.child_id}),sb.rpc('student_notes',{p_student:me.child_id})]);
+const parentReport=async()=>{const {data:sr}=await sb.from('sent_reports').select('*').order('id',{ascending:false}).limit(100);const SR=sr||[];
+  const box=SR.length?`<div class="card"><h2>선생님이 보낸 리포트</h2><ul class="list">${SR.map((r,i)=>`<li><span class="grow"><b>${esc(r.title)}</b><br><span class="mut" style="font-size:13px">${when(r.created_at)}</span></span><button data-sr="${i}" class="pri" style="min-height:40px">보기</button></li>`).join('')}</ul></div>`:'';
+  const bindSR=()=>app.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{const r=SR[+b.dataset.sr];sheet(`${r.html}<div class="row" style="margin-top:14px"><button id="pr">인쇄 · PDF 저장</button><button id="cl" class="pri">닫기</button></div>`);$('#cl').onclick=close;$('#pr').onclick=()=>printReport(r.html)});
+  if(!repLive){app.innerHTML=box;bindSR();addNav();return}
+  const [{data:k},{data:sc},{data:sm},{data:qz},{data:cs},{data:nt}]=await Promise.all([sb.from('profiles').select('name,school,grade').eq('id',me.child_id),sb.from('scores').select('*').eq('student_id',me.child_id),sb.rpc('student_summary',{p_student:me.child_id}),sb.rpc('student_quizzes',{p_student:me.child_id}),sb.rpc('student_concepts',{p_student:me.child_id}),sb.rpc('student_notes',{p_student:me.child_id})]);
   const c=(k||[])[0]||{name:'자녀'};const html=reportHTML(c,sc,(sm||[])[0],qz||[],cs||[],nt||[]);
-  app.innerHTML=`<div class="card">${html}<button id="pr" style="width:100%;margin-top:14px">인쇄 · PDF 저장</button></div>`;$('#pr').onclick=()=>printReport(html);addNav()};
+  app.innerHTML=`${box}<div class="card">${html}<button id="pra" style="width:100%;margin-top:14px">인쇄 · PDF 저장</button></div>`;$('#pra').onclick=()=>printReport(html);bindSR();addNav()};
 
 /* ---------- 시작 ---------- */
 const boot=async()=>{
