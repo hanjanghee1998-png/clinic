@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>압도적 국어 클리닉</title>
+<title>PCC 클리닉 · 영상 학습</title>
 <meta name="theme-color" content="#C9551F">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="압도적 클리닉">
+<meta name="apple-mobile-web-app-title" content="PCC">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--or:#C9551F;--ors:#FCE9DF;--ink:#1d1a17;--mut:#6f675f;--line:#e8e0d8;--bg:#fff;--soft:#f7f3ef;--bl:#1f4fa0;--bls:#e6eefb;--rd:#b3261e;--rds:#fbe6e4;--gr:#1d7a46;--grs:#e3f4ea}
+:root{--or:#D2581F;--ors:#FCEADF;--ink:#191714;--mut:#6f675f;--line:#ebe4dc;--bg:#fff;--soft:#f5f2ee;--bl:#1f4fa0;--bls:#e6eefb;--rd:#b3261e;--rds:#fbe6e4;--gr:#1d7a46;--grs:#e3f4ea}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
 button,input,select{font:inherit;color:inherit}
@@ -20,13 +20,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .dan{color:var(--rd);border-color:#f0c9c5}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:16px;min-height:46px}
 label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
-header{background:var(--or);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:10}
 header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
-header h1{margin:0;font-size:20px;flex:1}
-header small{display:block;font-size:13px;opacity:.9;font-weight:400}
-header button{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff;min-height:38px;padding:6px 12px;font-size:14px}
+.mark{flex:none;width:42px;height:42px;border-radius:13px;background:var(--or);color:#fff;font-weight:800;font-size:14px;letter-spacing:.03em;display:flex;align-items:center;justify-content:center}
+header h1{margin:0;font-size:17px;flex:1;line-height:1.3}
+header small{display:block;font-size:12.5px;color:var(--mut);font-weight:400}
+header button{min-height:38px;padding:6px 12px;font-size:14px}
 main{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+body.hasnav .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.toast{text-align:center;width:max-content}
+body.hasnav main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.bnav[hidden]{display:none}
+.bnav button{border:0;background:none;min-height:52px;padding:4px 0;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.bnav button svg{width:24px;height:24px}
+.bnav button[aria-selected=true]{color:var(--or);font-weight:700}
+.card.hero{background:var(--ink);color:#fff;border:0}
+.hero .mut{color:#cfc8bf}
+.hero h2{font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpis div{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}
+.kpis b{display:block;font-size:20px}.kpis span{font-size:12.5px;color:#cfc8bf}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .card h2{margin:0 0 8px;font-size:18px}
 .mut{color:var(--mut);font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -34,7 +49,7 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-i
 .seg{display:flex;gap:6px;margin:4px 0 8px}
 .seg button{flex:1}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .tabs.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vlist{display:grid;gap:8px}
 .vid{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px}
@@ -84,13 +99,26 @@ main{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-i
 .hours button{padding:6px 0;min-height:40px;font-size:14px}
 .hours button[aria-pressed=true]{background:var(--or);color:#fff;border-color:var(--or);font-weight:700}
 .center{text-align:center}
-.logo{font-size:30px;font-weight:800;color:var(--or);margin:24px 0 2px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:8px;margin:28px 0 4px}.logo .mark{width:64px;height:64px;border-radius:20px;font-size:20px}.logo b{font-size:24px}
+.rep h3{font-size:15px;margin:14px 0 6px}.rep .ar{display:grid;grid-template-columns:44px 1fr 48px;gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.rep .ar .bar{margin:0;height:10px}.rep .ar .bar i{background:var(--ink)}.rep table{width:100%;border-collapse:collapse;font-size:14px}.rep th,.rep td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}.rep th{background:var(--soft);font-weight:700}
+.omr{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.omr b{text-align:center}.omr button{padding:0;min-height:42px;border-radius:21px;font-size:17px}
+.omr button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.omr.bad{background:var(--rds)}
+.qg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}.qg div{border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:14px}.qg .x{background:var(--rds);border-color:#f0c9c5;color:var(--rd);font-weight:700}
+.big{font-size:40px;font-weight:800;line-height:1.1;color:var(--or)}
+.sc{width:64px;min-height:40px;padding:6px;text-align:center}
+#print{display:none}
+@media print{body{background:#fff}.bar i,.rep th,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}body>*:not(#print){display:none!important}#print{display:block;padding:12mm}#print .card{border:0;padding:0}}
 a{color:var(--bl)}
 </style></head><body>
-<header><div class="in"><h1 id="htitle">압도적 국어 클리닉<small id="hsub">대치명인 분당캠퍼스 · 한장희T</small></h1><button id="hbtn" hidden>메뉴</button></div></header>
+<header><div class="in"><span class="mark">PCC</span><h1 id="htitle">PCC 클리닉 · 영상 학습<small id="hsub">압도적 국어 · 한장희T</small></h1><button id="hbtn" hidden>메뉴</button></div></header>
 <main id="app"><p class="mut center">불러오는 중…</p></main>
 <div class="sheet" id="sheet" hidden><div class="box" id="sbox"></div></div>
 <div class="toast" id="toast" hidden></div>
+<nav class="bnav" id="bnav" hidden aria-label="메뉴"></nav>
+<div id="print"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -123,12 +151,12 @@ const close=()=>{$('#sheet').hidden=true;closePlayer();if(afterClose){const f=af
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 const busy=async(btn,fn)=>{if(btn){btn.disabled=true}try{return await fn()}finally{if(btn)btn.disabled=false}};
 
-let rSch='',mSch='',me=null,wk=firstWeek(),tab='slots',utab='clinic';
+let rSch='',mSch='',sGrp='',vcat='',me=null,wk=firstWeek(),tab='slots',utab='home',repOpen=false;
 
 /* ---------- 로그인 / 가입 ---------- */
 const loginView=()=>{
-  $('#hbtn').hidden=true;
-  app.innerHTML=`<div class="center"><div class="logo">압도적 국어</div><div class="mut">클리닉 신청 · 학습 관리</div></div>
+  $('#hbtn').hidden=true;setNav(false);
+  app.innerHTML=`<div class="center"><div class="logo"><span class="mark">PCC</span><b>PCC 클리닉 · 영상 학습</b></div><div class="mut">클리닉 신청 · 문법 영상 · 복습 영상<br>압도적 국어 · 한장희T</div></div>
   <div class="card" style="margin-top:20px"><h2>로그인</h2>
   <form id="lf"><label for="lid">휴대폰 번호 또는 이메일</label><input id="lid" autocomplete="username" inputmode="email" required>
   <label for="lpw">비밀번호</label><input id="lpw" type="password" autocomplete="current-password" required>
@@ -142,14 +170,14 @@ const loginView=()=>{
       if(error){$('#lerr').textContent='아이디나 비밀번호를 확인해 주세요.';return}
       await boot()})};
 };
-const signupView=()=>{
-  let role='student';
+const signupView=async()=>{
+  let role='student',SCHOOLS=[];try{const {data}=await sb.rpc('school_list');SCHOOLS=data||[]}catch(e){}
   const draw=()=>{
   app.innerHTML=`<div class="card"><h2>회원가입</h2><p class="mut" style="margin:0">가입 후 선생님이 승인하면 이용할 수 있어요.</p>
   <div class="seg" style="margin-top:12px"><button type="button" data-r="student" aria-pressed="${role==='student'}">학생</button><button type="button" data-r="parent" aria-pressed="${role==='parent'}">학부모</button></div>
   <form id="sf"><label for="sn">이름</label><input id="sn" required maxlength="20" autocomplete="name">
   <label for="sp">휴대폰 번호 (로그인 아이디)</label><input id="sp" required inputmode="tel" placeholder="01012345678" autocomplete="tel">
-  ${role==='student'?`<div class="row"><div><label for="ssc">학교</label><input id="ssc" maxlength="30" required placeholder="예: 분당중앙고"></div><div><label for="sg">학년</label><select id="sg">${GRADES.map(g=>`<option ${g==='예비 고2'?'selected':''}>${g}</option>`).join('')}</select></div></div><p class="mut" style="margin:4px 0 0;font-size:13px">학교 이름은 '분당중앙고'처럼 줄여서 적어 주세요.</p>`
+  ${role==='student'?`<div class="row"><div><label for="ssel">학교</label><select id="ssel" required><option value="">골라 주세요</option>${SCHOOLS.map(x=>`<option>${esc(x)}</option>`).join('')}<option value="__">목록에 없어요</option></select></div><div><label for="sg">학년</label><select id="sg">${GRADES.map(g=>`<option ${g==='예비 고2'?'selected':''}>${g}</option>`).join('')}</select></div></div><div id="sscw" hidden><label for="ssc">학교 이름</label><input id="ssc" maxlength="30" placeholder="예: 분당중앙고"></div>`
   :`<label for="sc">자녀 휴대폰 번호</label><input id="sc" required inputmode="tel" placeholder="자녀가 가입한 번호">`}
   <label for="se">이메일 (선택 · 적으면 이메일로 로그인)</label><input id="se" type="email" autocomplete="email">
   <label for="spw">비밀번호 (6자 이상)</label><input id="spw" type="password" minlength="6" required autocomplete="new-password">
@@ -159,10 +187,11 @@ const signupView=()=>{
   <button id="back" style="width:100%;margin-top:8px">로그인으로 돌아가기</button></div>`;
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{role=b.dataset.r;draw()});
   $('#back').onclick=loginView;
+  const ss=$('#ssel');if(ss)ss.onchange=()=>{const o=ss.value==='__';$('#sscw').hidden=!o;$('#ssc').required=o};
   $('#sf').onsubmit=async e=>{e.preventDefault();const err=$('#serr');err.textContent='';
     if($('#spw').value!==$('#spw2').value){err.textContent='비밀번호가 서로 달라요.';return}
     const body={role,name:$('#sn').value,phone:$('#sp').value,email:$('#se').value,password:$('#spw').value,
-      school:$('#ssc')?.value,grade:$('#sg')?.value,child_phone:$('#sc')?.value};
+      school:$('#ssel')?.value==='__'?$('#ssc').value.trim():$('#ssel')?.value,grade:$('#sg')?.value,child_phone:$('#sc')?.value};
     await busy(e.submitter,async()=>{
       let r;try{r=await fetch(URL_+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)}).then(x=>x.json())}catch(x){r={error:'인터넷 연결을 확인해 주세요.'}}
       if(r.error){err.textContent=r.error;return}
@@ -179,7 +208,7 @@ const menu=()=>{
   <button style="width:100%;margin-top:8px">비밀번호 바꾸기</button></form>
   <button id="lo" class="dan" style="width:100%;margin-top:12px">로그아웃</button>
   <button id="cl" style="width:100%;margin-top:8px">닫기</button>
-  <p class="mut" style="margin-top:12px">휴대폰에서 공유 → '홈 화면에 추가'를 누르면 앱처럼 쓸 수 있어요.</p>`);
+  <p class="mut" style="margin-top:12px">휴대폰에서 공유 → '홈 화면에 추가'를 누르면 'PCC' 앱처럼 쓸 수 있어요.</p>`);
   $('#cl').onclick=close;
   $('#lo').onclick=async()=>{await sb.auth.signOut();me=null;close();loginView()};
   $('#pwf').onsubmit=async e=>{e.preventDefault();await busy(e.submitter,async()=>{const {error}=await sb.auth.updateUser({password:$('#np').value});
@@ -250,9 +279,9 @@ const parentView=async()=>{
 /* ---------- 관리자 ---------- */
 const adminView=async()=>{
   const {count}=await sb.from('profiles').select('id',{count:'exact',head:true}).eq('status','pending');
-  app.innerHTML=`<div class="tabs" role="tablist">${[['slots','시간표'],['roster','명단'],['members','회원'+(count?`<span class="badge">${count}</span>`:'')],['vids','영상'],['set','설정']].map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${v}</button>`).join('')}</div><div id="pane"></div>`;
+  app.innerHTML=`<div class="tabs" role="tablist">${[['slots','시간표'],['roster','명단'],['stu','학생 관리'],['vids','영상'],['quiz','과제'],['members','회원'+(count?`<span class="badge">${count}</span>`:'')],['set','설정']].map(([k,v])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${v}</button>`).join('')}</div><div id="pane"></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminView()});
-  ({slots:aSlots,roster:aRoster,members:aMembers,vids:aVids,set:aSet})[tab]();
+  ({slots:aSlots,roster:aRoster,stu:aStu,members:aMembers,vids:aVids,quiz:aQuiz,set:aSet})[tab]();
 };
 const aSlots=async()=>{
   const p=$('#pane');const d1=ymd(wk),d2=ymd(addDays(wk,6));
@@ -344,12 +373,16 @@ const aSet=async()=>{
   <div class="card"><h2>기본 시간대</h2><p class="mut" style="margin:0 0 8px">고른 요일마다 이 시간들이 만들어져요. 한 칸은 1시간이에요.</p>
   <div class="hours" id="hrs">${Array.from({length:15},(_,i)=>i+9).map(h=>`<button data-h="${h}" aria-pressed="${hours.has(h)}">${h}시</button>`).join('')}</div>
   <label for="dc">기본 정원</label><input id="dc" type="number" min="1" max="50" value="${s?.capacity||4}">
+  <label class="row" style="margin-top:14px;color:var(--ink);font-size:15px;flex-wrap:nowrap"><input id="rpub" type="checkbox" ${s?.reports_public?'checked':''} style="width:22px;min-height:22px;flex:none"> 학부모에게 성취 리포트 공개</label>
+  <p class="mut" style="margin:0;font-size:13px">켜면 학부모 앱에 '리포트' 탭이 생기고, 자기 자녀의 점수·출석·영상 기록만 볼 수 있어요.</p>
   <label for="nt">학생 화면 공지 (비우면 안 보여요)</label><input id="nt" maxlength="200" value="${esc(s?.notice||'')}">
   <button id="ss" class="pri" style="width:100%;margin-top:12px">저장</button></div>
+  <div class="card"><h2>담당 학교</h2><p class="mut" style="margin:0 0 8px">가입할 때 학생이 고르는 학교 목록이에요. 쉼표로 나눠 적어 주세요.</p><input id="schs" maxlength="400" value="${esc((s?.schools||[]).join(', '))}" placeholder="예: 분당중앙고, 낙생고"><button id="schv" style="width:100%;margin-top:8px">학교 목록 저장</button></div>
   <div class="card"><h2>학생에게 알려 줄 것</h2><p class="mut" style="margin:0">이 페이지 주소를 보내 주세요. 학생과 학부모가 '회원가입'으로 신청하면 '회원' 탭에 승인 대기로 올라와요. 학부모는 자녀가 가입한 휴대폰 번호로 연결되니, 학생을 먼저 승인해 주세요.</p></div>`;
   p.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=+b.dataset.h;hours.has(h)?hours.delete(h):hours.add(h);b.setAttribute('aria-pressed',hours.has(h))});
+  $('#schv').onclick=e=>busy(e.currentTarget,async()=>{const v=[...new Set($('#schs').value.split(',').map(x=>x.trim()).filter(Boolean))];const {error}=await sb.from('settings').update({schools:v}).eq('id',1);toast(error?'저장하지 못했어요.':'학교 목록을 저장했어요.')});
   p.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;days.has(d)?days.delete(d):days.add(d);b.setAttribute('aria-pressed',days.has(d))});
-  $('#ss').onclick=e=>busy(e.currentTarget,async()=>{const {error}=await sb.from('settings').update({days:[...days].sort((a,b)=>a-b),hours:[...hours].sort((a,b)=>a-b),capacity:Math.max(1,Math.min(50,+$('#dc').value||4)),notice:$('#nt').value.trim()}).eq('id',1);toast(error?'저장하지 못했어요.':'저장했어요.')});
+  $('#ss').onclick=e=>busy(e.currentTarget,async()=>{const {error}=await sb.from('settings').update({days:[...days].sort((a,b)=>a-b),hours:[...hours].sort((a,b)=>a-b),capacity:Math.max(1,Math.min(50,+$('#dc').value||4)),notice:$('#nt').value.trim(),reports_public:$('#rpub').checked}).eq('id',1);toast(error?'저장하지 못했어요.':'저장했어요.')});
 };
 
 
@@ -358,21 +391,41 @@ const ytId=u=>{u=String(u||'').trim();if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
   const m=u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
 const thumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const wkName=w=>w?`${w}주차`:'기타';
-const addNav=()=>{app.insertAdjacentHTML('afterbegin',`<div class="tabs t2" role="tablist"><button role="tab" data-u="clinic" aria-selected="${utab==='clinic'}">클리닉</button><button role="tab" data-u="video" aria-selected="${utab==='video'}">영상 학습</button></div>`);
-  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{utab=b.dataset.u;userHome()})};
-const userHome=()=>utab==='video'?(me.role==='parent'?parentVideos():studentVideos()):(me.role==='parent'?parentView():studentView());
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',clinic:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',report:'<path d="M5 20V10M12 20V4M19 20v-7"/>',quiz:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M15 9.5h1.5M15 15.5h1.5"/>'};
+const setNav=on=>{const n=$('#bnav');n.hidden=!on;document.body.classList.toggle('hasnav',on);if(!on)return;
+  const items=[['home','홈'],['clinic','클리닉'],['video',me.role==='parent'?'영상 기록':'영상 학습'],...(me.role==='parent'?[]:[['quiz','과제']]),...(me.role==='parent'&&repOpen?[['report','리포트']]:[])];
+  n.innerHTML=items.map(([k,v])=>`<button data-u="${k}" aria-selected="${utab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${v}</button>`).join('');
+  n.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{utab=b.dataset.u;window.scrollTo(0,0);userHome()})};
+const addNav=()=>setNav(true);
+const userHome=async()=>{try{const {data}=await sb.rpc('reports_open');repOpen=data===true}catch(e){}if(utab==='report'&&!repOpen)utab='home';
+  ({home:homeView,clinic:me.role==='parent'?parentView:studentView,video:me.role==='parent'?parentVideos:studentVideos,quiz:studentQuiz,report:parentReport})[utab]()};
+const homeView=async()=>{
+  const kid=me.role==='parent';let name=me.name,sub=`${me.school||''} ${me.grade||''}`,next=[],vids=[],doneN=0;
+  if(kid){const [{data:k},{data:bk},{data:cv}]=await Promise.all([sb.from('profiles').select('name,school,grade').eq('id',me.child_id),sb.rpc('child_bookings'),sb.rpc('child_videos')]);
+    const c=(k||[])[0]||{};name=c.name?c.name+' 학생':'자녀';sub=`${c.school||''} ${c.grade||''}`;next=(bk||[]).filter(b=>!b.past).reverse();vids=cv||[];doneN=vids.filter(v=>v.done).length}
+  else{const [{data:up},{data:vs},{data:vw}]=await Promise.all([sb.rpc('get_slots',{d1:ymd(new Date()),d2:ymd(addDays(new Date(),60))}),sb.from('videos').select('*').order('week').order('sort').order('created_at'),sb.from('video_views').select('video_id,done').eq('student_id',me.id)]);
+    next=(up||[]).filter(r=>r.mine&&!r.past);const d=new Set((vw||[]).filter(x=>x.done).map(x=>x.video_id));vids=(vs||[]).map(v=>({...v,done:d.has(v.id)}));doneN=vids.filter(v=>v.done).length}
+  const n=weekNo(monday(new Date()));const todo=vids.filter(v=>!v.done).slice(0,3);
+  app.innerHTML=`<div class="card hero"><p class="mut" style="margin:0">${n?`겨울방학 ${n}주차`:'압도적 국어 PCC'}</p><h2 style="margin:2px 0 0">${esc(name)}${kid?'의 학습':'님, 안녕하세요'}</h2><p class="mut" style="margin:2px 0 0">${esc(sub.trim())}</p>
+  <div class="kpis"><div><b>${next.length}</b><span>예정 클리닉</span></div><div><b>${doneN}/${vids.length}</b><span>영상 완료</span></div><div><b>${vids.length?Math.round(doneN/vids.length*100):0}%</b><span>진도</span></div></div></div>
+  <div class="card"><h2>다가오는 클리닉</h2>${next.length?`<ul class="list">${next.slice(0,3).map(r=>`<li><span class="grow"><b>${md(r.day)}</b> ${hh(r.hour)}–${hh(r.hour+1)}</span><span class="tag o">예정</span></li>`).join('')}</ul>`:`<p class="mut" style="margin:0">${kid?'예정된 클리닉이 없어요.':'신청한 클리닉이 없어요.'}</p>`}
+  ${kid?'':'<button data-go="clinic" class="pri" style="width:100%;margin-top:10px">클리닉 신청하기</button>'}</div>
+  <div class="card"><h2>${kid?'아직 안 본 영상':'이어서 볼 영상'}</h2>${todo.length?`<ul class="list">${todo.map(v=>`<li><span class="grow"><span class="mut" style="font-size:13px">${wkName(v.week)} · ${esc(v.category)}</span><br><b>${esc(v.title)}</b></span></li>`).join('')}</ul>`:`<p class="mut" style="margin:0">${vids.length?'모든 영상을 다 봤어요.':'아직 올라온 영상이 없어요.'}</p>`}
+  <button data-go="video" style="width:100%;margin-top:10px">${kid?'영상 기록 보기':'영상 보러 가기'}</button></div>
+  ${kid&&repOpen?'<div class="card"><h2>성취 리포트</h2><p class="mut" style="margin:0">선생님이 기록한 영역별 점수와 출석을 볼 수 있어요.</p><button data-go="report" style="width:100%;margin-top:10px">리포트 보기</button></div>':''}`;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{utab=b.dataset.go;userHome()});addNav()};
 let ytReady=null;const loadYT=()=>ytReady||(ytReady=new Promise(res=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=()=>res();document.head.appendChild(t)}));
 let player=null;
 const closePlayer=()=>{try{player&&player.destroy()}catch(e){}player=null};
 const studentVideos=async()=>{
   const [{data:vs,error},{data:vw}]=await Promise.all([sb.from('videos').select('*').order('week').order('sort').order('created_at'),sb.from('video_views').select('video_id,done').eq('student_id',me.id)]);
   if(error){app.innerHTML=`<div class="card">영상을 불러오지 못했어요. <button id="rt">다시 시도</button></div>`;$('#rt').onclick=studentVideos;addNav();return}
-  const done=new Set((vw||[]).filter(x=>x.done).map(x=>x.video_id));const list=vs||[];
+  const done=new Set((vw||[]).filter(x=>x.done).map(x=>x.video_id));const all=vs||[];const cats=[...new Set(all.map(v=>v.category))];if(!cats.includes(vcat))vcat='';const list=all.filter(v=>!vcat||v.category===vcat);
   const g={};list.forEach(v=>(g[v.week]||(g[v.week]=[])).push(v));
   const n=list.filter(v=>done.has(v.id)).length;
-  app.innerHTML=`<div class="card"><h2>영상 학습</h2>${list.length?`<p class="mut" style="margin:0">끝까지 보면 자동으로 '시청 완료'가 돼요. 완료 ${n} / ${list.length}</p><div class="bar"><i style="width:${list.length?n/list.length*100:0}%"></i></div>`:'<p class="mut" style="margin:0">아직 올라온 영상이 없어요.</p>'}</div>
+  app.innerHTML=`${cats.length>1?`<div class="seg">${[['','전체'],...cats.map(c=>[c,c])].map(([k,t])=>`<button data-c="${esc(k)}" aria-pressed="${vcat===k}">${esc(t)}</button>`).join('')}</div>`:''}<div class="card"><h2>${vcat?esc(vcat):'영상 학습'}</h2>${list.length?`<p class="mut" style="margin:0">끝까지 보면 자동으로 '시청 완료'가 돼요. 완료 ${n} / ${list.length}</p><div class="bar"><i style="width:${list.length?n/list.length*100:0}%"></i></div>`:'<p class="mut" style="margin:0">아직 올라온 영상이 없어요.</p>'}</div>
   ${Object.keys(g).sort((a,b)=>(+a||99)-(+b||99)).map(w=>`<div class="card"><h2>${wkName(+w)} <span class="mut" style="font-size:14px;font-weight:400">${g[w].filter(v=>done.has(v.id)).length}/${g[w].length}편 완료</span></h2><div class="vlist">${g[w].map(v=>`<button class="vid ${done.has(v.id)?'done':''}" data-v="${v.id}"><span class="th" style="background-image:url(${thumb(esc(v.youtube_id))})"></span><span class="tx"><span class="tag ${v.category==='문법 강의'?'b':v.category==='복습'?'o':''}">${esc(v.category)}</span><b>${esc(v.title)}</b>${done.has(v.id)?'<span class="tag g">시청 완료</span>':'<span class="mut" style="font-size:13px">아직 안 봤어요</span>'}</span></button>`).join('')}</div></div>`).join('')}`;
-  addNav();
+  addNav();app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{vcat=b.dataset.c;studentVideos()});
   app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>playSheet(list.find(v=>v.id==b.dataset.v),done.has(+b.dataset.v)));
 };
 const playSheet=async(v,isDone)=>{
@@ -397,8 +450,8 @@ const parentVideos=async()=>{
 };
 const aVids=async()=>{
   const p=$('#pane');
-  const [{data:vs},{data:st},{data:ps}]=await Promise.all([sb.from('videos').select('*').order('week').order('sort').order('created_at'),sb.rpc('admin_video_stats'),sb.from('profiles').select('school').eq('role','student').eq('status','approved')]);
-  const SCH=schCount(ps||[]).map(([k])=>k).filter(k=>k!=='학교 미입력');
+  const [{data:vs},{data:st},ps]=await Promise.all([sb.from('videos').select('*').order('week').order('sort').order('created_at'),sb.rpc('admin_video_stats'),getTargets()]);
+  const SCH=ps.sch,GRD=GRADES;
   const S=Object.fromEntries((st||[]).map(x=>[x.video_id,x]));const list=vs||[];
   const g={};list.forEach(v=>(g[v.week]||(g[v.week]=[])).push(v));
   p.innerHTML=`<div class="card"><h2>영상 올리기</h2><p class="mut" style="margin:0 0 4px">유튜브에 '일부 공개'로 올린 뒤 링크를 붙여 넣으세요.</p>
@@ -408,19 +461,20 @@ const aVids=async()=>{
   <label for="vu">유튜브 링크 <span class="mut">· 여러 편이면 한 줄에 하나씩, 순서대로</span></label><textarea id="vu" required rows="3" inputmode="url" placeholder="https://youtu.be/...&#10;https://youtu.be/..."></textarea>
   <p class="mut" style="margin:4px 0 0;font-size:13px">여러 편을 넣으면 제목 뒤에 (1/3), (2/3)처럼 번호가 붙어요.</p>
   <label for="vm">설명 (선택)</label><input id="vm" maxlength="300" placeholder="예: 교재 5~6쪽 빈칸을 채우며 보세요">
-  <label>볼 수 있는 학교 <span class="mut">· 아무것도 안 고르면 전체 학생</span></label>${schPick(SCH,[],'vs')}
+  ${tgtUI(SCH,[],[],'v',false)}
   <div class="err" id="verr"></div><button class="pri" style="width:100%;margin-top:6px">올리기</button></form></div>
   ${list.length?Object.keys(g).sort((a,b)=>(+a||99)-(+b||99)).map(w=>`<div class="card"><h2>${wkName(+w)}</h2><ul class="list">${g[w].map(v=>{const x=S[v.id]||{done_count:0,students:0};
-    return `<li class="${v.visible?'':'hid'}"><span class="grow"><span class="mut" style="font-size:13px">${esc(v.category)}${v.visible?'':' · 숨김'}</span> ${(v.schools||[]).length?`<span class="tag o">${v.schools.map(esc).join(', ')}만</span>`:''}<br><b>${esc(v.title)}</b><br><span class="mut" style="font-size:13px">시청 완료 ${x.done_count} / ${x.students}명</span></span><span class="row" style="flex:none;flex-wrap:nowrap;gap:4px"><button data-up="${v.id}" aria-label="위로" style="min-height:38px;width:40px;padding:0" ${g[w][0]===v?'disabled':''}>↑</button><button data-dn="${v.id}" aria-label="아래로" style="min-height:38px;width:40px;padding:0" ${g[w][g[w].length-1]===v?'disabled':''}>↓</button><button data-m="${v.id}" style="min-height:38px">관리</button></span></li>`}).join('')}</ul></div>`).join(''):'<div class="card mut">아직 올린 영상이 없어요.</div>'}`;
+    return `<li class="${v.visible?'':'hid'}"><span class="grow"><span class="mut" style="font-size:13px">${esc(v.category)}${v.visible?'':' · 숨김'}</span> ${[...(v.schools||[]),...(v.grades||[])].length?`<span class="tag o">${[...(v.schools||[]),...(v.grades||[])].map(esc).join(' · ')}만</span>`:''}<br><b>${esc(v.title)}</b><br><span class="mut" style="font-size:13px">시청 완료 ${x.done_count} / ${x.students}명</span></span><span class="row" style="flex:none;flex-wrap:nowrap;gap:4px"><button data-up="${v.id}" aria-label="위로" style="min-height:38px;width:40px;padding:0" ${g[w][0]===v?'disabled':''}>↑</button><button data-dn="${v.id}" aria-label="아래로" style="min-height:38px;width:40px;padding:0" ${g[w][g[w].length-1]===v?'disabled':''}>↓</button><button data-m="${v.id}" style="min-height:38px">관리</button></span></li>`}).join('')}</ul></div>`).join(''):'<div class="card mut">아직 올린 영상이 없어요.</div>'}`;
   $('#vf').onsubmit=async e=>{e.preventDefault();const lines=$('#vu').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
     const ids=lines.map(ytId),bad=ids.findIndex(x=>!x);if(!lines.length||bad>=0){$('#verr').textContent=lines.length?`${bad+1}번째 줄의 유튜브 링크를 확인해 주세요.`:'유튜브 링크를 넣어 주세요.';return}
     if(ids.length>20){$('#verr').textContent='한 번에 20편까지 올릴 수 있어요.';return}
+    const T=getT('v');if(!T){$('#verr').textContent=TERR;return}
     const week=+$('#vw').value,base=$('#vt').value.trim(),n=ids.length,top=Math.max(0,...list.filter(v=>v.week===week).map(v=>v.sort||0));
-    const rows=ids.map((id,i)=>({week,category:$('#vc').value,title:n>1?`${base} (${i+1}/${n})`:base,youtube_id:id,memo:$('#vm').value.trim(),sort:top+i+1,schools:picked('vs')}));
+    const rows=ids.map((id,i)=>({week,category:$('#vc').value,title:n>1?`${base} (${i+1}/${n})`:base,youtube_id:id,memo:$('#vm').value.trim(),sort:top+i+1,...T}));
     await busy(e.submitter,async()=>{const {error}=await sb.from('videos').insert(rows);
       if(error){$('#verr').textContent='올리지 못했어요. 제목과 링크를 확인해 주세요.';return}toast(n>1?`영상 ${n}편을 올렸어요.`:'영상을 올렸어요.');aVids()})};
-  bindPick('vs');
-  p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vidSheet(list.find(v=>v.id==b.dataset.m),SCH));
+  bindT('v');
+  p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>vidSheet(list.find(v=>v.id==b.dataset.m),SCH,GRD));
   const move=async(id,d,btn)=>{const v=list.find(x=>x.id==id),arr=g[v.week].slice(),i=arr.indexOf(v),j=i+d;if(j<0||j>=arr.length)return;
     [arr[i],arr[j]]=[arr[j],arr[i]];await busy(btn,async()=>{for(let k=0;k<arr.length;k++)if((arr[k].sort||0)!==k+1){const {error}=await sb.from('videos').update({sort:k+1}).eq('id',arr[k].id);if(error){toast('순서를 바꾸지 못했어요.');break}}aVids()})};
   p.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>move(b.dataset.up,-1,b));
@@ -429,7 +483,13 @@ const aVids=async()=>{
 const schPick=(all,cur,id)=>{const list=[...new Set([...all,...cur])];return list.length?`<div class="seg" id="${id}" style="flex-wrap:wrap">${list.map(k=>`<button type="button" data-sc="${esc(k)}" aria-pressed="${cur.includes(k)}" style="flex:0 0 auto;min-height:36px;padding:4px 12px;font-size:14px">${esc(k)}</button>`).join('')}</div>`:'<p class="mut" style="margin:0;font-size:13px">승인된 학생의 학교가 생기면 여기서 고를 수 있어요.</p>'};
 const bindPick=id=>document.querySelectorAll(`#${id} [data-sc]`).forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
 const picked=id=>[...document.querySelectorAll(`#${id} [data-sc][aria-pressed=true]`)].map(b=>b.dataset.sc);
-const vidSheet=async(v,SCH=[])=>{
+const TERR='볼 학교와 학년을 고르거나, 모든 학생에 체크해 주세요.';
+const getTargets=async()=>{const [{data:st},{data:ps}]=await Promise.all([sb.from('settings').select('schools').single(),sb.from('profiles').select('school').eq('role','student').eq('status','approved')]);return {sch:[...new Set([...(st?.schools||[]),...(ps||[]).map(x=>x.school).filter(Boolean)])]}};
+const tgtUI=(sch,s0,g0,k,all)=>`<label style="color:var(--ink);font-weight:700">누가 볼 수 있나요?</label><div id="${k}box" ${all?'hidden':''}><p class="mut" style="margin:0;font-size:13px">학교</p>${schPick(sch,s0,k+'s')}<p class="mut" style="margin:0;font-size:13px">학년</p>${schPick(GRADES,g0,k+'g')}</div>
+  <label class="row" style="margin:4px 0 0;color:var(--ink);font-size:15px;flex-wrap:nowrap"><input id="${k}all" type="checkbox" ${all?'checked':''} style="width:22px;min-height:22px;flex:none"> 모든 학교 · 모든 학년에 공개</label>`;
+const bindT=k=>{bindPick(k+'s');bindPick(k+'g');$('#'+k+'all').onchange=e=>{$('#'+k+'box').hidden=e.target.checked}};
+const getT=k=>{if($('#'+k+'all').checked)return {schools:[],grades:[]};const schools=picked(k+'s'),grades=picked(k+'g');return schools.length&&grades.length?{schools,grades}:null};
+const vidSheet=async(v,SCH=[],GRD=[])=>{
   const {data:det}=await sb.rpc('admin_video_detail',{p_video:v.id});const L=det||[];
   sheet(`<h3>${esc(v.title)}</h3><p class="mut" style="margin:0">${wkName(v.week)} · ${esc(v.category)}</p>
   <form id="ef"><div class="row"><div><label for="ew">주차</label><select id="ew">${Array.from({length:10},(_,i)=>`<option value="${i}" ${i===v.week?'selected':''}>${i?i+'주차':'기타'}</option>`).join('')}</select></div>
@@ -437,19 +497,131 @@ const vidSheet=async(v,SCH=[])=>{
   <label for="et">제목</label><input id="et" maxlength="80" required value="${esc(v.title)}">
   <label for="eu">유튜브 링크</label><input id="eu" required value="https://youtu.be/${esc(v.youtube_id)}">
   <label for="em">설명</label><input id="em" maxlength="300" value="${esc(v.memo||'')}">
-  <label>볼 수 있는 학교 <span class="mut">· 안 고르면 전체</span></label>${schPick(SCH,v.schools||[],'es')}
+  ${tgtUI(SCH,v.schools||[],v.grades||[],'e',!(v.schools||[]).length&&!(v.grades||[]).length)}
   <button style="width:100%;margin-top:8px">저장</button></form>
   <div class="row" style="margin-top:10px"><button id="vis">${v.visible?'학생에게 숨기기':'다시 보이기'}</button><button id="dl" class="dan">삭제</button></div>
   <h3 style="font-size:16px;margin-top:14px">학생별 시청 (${L.filter(x=>x.done).length}/${L.length})</h3>
   ${L.length?`<ul class="list">${L.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.school||'')} ${esc(x.grade||'')}</span></span>${x.done?'<span class="tag g">완료</span>':'<span class="tag r">아직</span>'}</li>`).join('')}</ul>`:'<p class="mut">승인된 학생이 없어요.</p>'}
   <button id="cl" style="width:100%;margin-top:10px">닫기</button>`);
-  $('#cl').onclick=()=>{close();aVids()};bindPick('es');
+  $('#cl').onclick=()=>{close();aVids()};bindT('e');
   $('#ef').onsubmit=async e=>{e.preventDefault();const id=ytId($('#eu').value);if(!id){toast('유튜브 링크를 확인해 주세요.');return}
-    await busy(e.submitter,async()=>{const {error}=await sb.from('videos').update({week:+$('#ew').value,category:$('#ec').value,title:$('#et').value.trim(),youtube_id:id,memo:$('#em').value.trim(),schools:picked('es')}).eq('id',v.id);toast(error?'저장하지 못했어요.':'저장했어요.');if(!error){close();aVids()}})};
+    const T=getT('e');if(!T){toast(TERR);return}
+    await busy(e.submitter,async()=>{const {error}=await sb.from('videos').update({week:+$('#ew').value,category:$('#ec').value,title:$('#et').value.trim(),youtube_id:id,memo:$('#em').value.trim(),...T}).eq('id',v.id);toast(error?'저장하지 못했어요.':'저장했어요.');if(!error){close();aVids()}})};
   $('#vis').onclick=e=>busy(e.currentTarget,async()=>{await sb.from('videos').update({visible:!v.visible}).eq('id',v.id);close();toast(v.visible?'학생 화면에서 숨겼어요.':'다시 보이게 했어요.');aVids()});
   $('#dl').onclick=e=>{const b=e.currentTarget;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='시청 기록도 지워져요. 삭제?';return}
     busy(b,async()=>{await sb.from('videos').delete().eq('id',v.id);close();toast('삭제했어요.');aVids()})};
 };
+
+
+
+/* ---------- 문법 교재 과제 ---------- */
+const CIR=['①','②','③','④','⑤'];
+const draftKey=id=>`pcc-quiz-${me.id}-${id}`;
+const loadDraft=(id,n)=>{try{const v=JSON.parse(localStorage.getItem(draftKey(id)));if(Array.isArray(v)&&v.length===n)return v}catch(e){}return Array(n).fill(0)};
+const saveDraft=(id,v)=>{try{v?localStorage.setItem(draftKey(id),JSON.stringify(v)):localStorage.removeItem(draftKey(id))}catch(e){}};
+const studentQuiz=async()=>{
+  const [{data:qs,error},{data:sb2},{data:cs}]=await Promise.all([sb.from('quizzes').select('*').order('week').order('id'),sb.from('quiz_subs').select('quiz_id,first_score,second_score').eq('student_id',me.id),sb.rpc('student_concepts',{p_student:me.id})]);
+  if(error){app.innerHTML=`<div class="card">과제를 불러오지 못했어요. <button id="rt">다시 시도</button></div>`;$('#rt').onclick=studentQuiz;addNav();return}
+  const S=Object.fromEntries((sb2||[]).map(x=>[x.quiz_id,x]));const list=(qs||[]).filter(q=>q.visible);const weak=(cs||[]).filter(c=>c.correct<c.total).slice(0,5);
+  app.innerHTML=`<div class="card"><h2>과제 제출</h2><p class="mut" style="margin:0">영상을 보고 교재 문제를 푼 뒤, 고른 답을 표시해서 제출해요. 틀린 문제는 한 번 더 풀어 낼 수 있어요.</p></div>
+  ${weak.length?`<div class="card"><h2>보완할 개념</h2>${weakList(weak)}</div>`:''}
+  <div class="card">${list.length?`<ul class="list">${list.map(q=>{const x=S[q.id];return `<li><span class="grow"><b>${esc(q.title)}</b><br><span class="mut" style="font-size:13px">${q.total}문항${x?` · 1차 ${x.first_score}/${q.total}${x.second_score!=null?` · 다시 풀기 ${x.second_score}/${q.total}`:''}`:''}</span></span><button data-q="${q.id}" class="${x?'':'pri'}" style="min-height:40px">${x?'결과':'답 입력'}</button></li>`}).join('')}</ul>`:'<p class="mut" style="margin:0">아직 과제가 없어요.</p>'}</div>`;
+  addNav();app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=list.find(x=>x.id==b.dataset.q);S[q.id]?quizResult(q):quizOmr(q)})};
+const quizOmr=(q,prev)=>{let a=prev?prev.first.map((x,i)=>prev.wrong1.includes(i+1)?0:x):loadDraft(q.id,q.total);const re=!!prev;const show=re?prev.wrong1:Array.from({length:q.total},(_,i)=>i+1);
+  sheet(`<h3>${esc(q.title)}${re?' · 다시 풀기':''}</h3><p class="mut" style="margin:0 0 6px">${re?'틀린 문제만 다시 풀어 보세요. 이번에 내면 정답이 보여요.':'교재에서 고른 답을 눌러 주세요. 중간에 닫아도 남아 있어요.'}</p>
+  ${show.map(n=>`<div class="omr" data-n="${n}"><b>${n}</b>${CIR.map((c,j)=>`<button data-v="${j+1}" aria-label="${n}번 ${j+1}" aria-pressed="${a[n-1]===j+1}">${c}</button>`).join('')}</div>`).join('')}
+  <div class="err" id="qerr"></div><div class="row"><button id="cl">닫기</button><button id="qs" class="pri">제출하기</button></div>`);
+  $('#cl').onclick=close;
+  document.querySelectorAll('#sbox .omr button').forEach(b=>b.onclick=()=>{const r=b.parentElement,n=+r.dataset.n;a[n-1]=+b.dataset.v;r.classList.remove('bad');$('#qerr').textContent='';r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!re)saveDraft(q.id,a)});
+  $('#qs').onclick=e=>{const miss=show.filter(n=>!a[n-1]);document.querySelectorAll('#sbox .omr').forEach(r=>r.classList.toggle('bad',miss.includes(+r.dataset.n)));
+    if(miss.length){$('#qerr').textContent=`${miss.join(', ')}번에 답을 표시해 주세요.`;return}
+    busy(e.currentTarget,async()=>{const {data,error}=await sb.rpc('submit_quiz',{p_quiz:q.id,p_answers:a});if(error||data!=='ok'){$('#qerr').textContent=data||'제출하지 못했어요. 다시 시도해 주세요.';return}
+      if(!re)saveDraft(q.id,null);studentQuiz();await quizResult(q)})}};
+const quizResult=async q=>{const {data:r}=await sb.rpc('quiz_result',{p_quiz:q.id});if(!r){toast('결과를 불러오지 못했어요.');return}
+  const fin=!!r.answers,last=r.second||r.first,wr=r.second?r.wrong2:r.wrong1,C=r.concepts||[];const by={};r.wrong1.forEach(n=>{const c=C[n-1];if(c)(by[c]||(by[c]=[])).push(n)});
+  sheet(`<h3>${esc(q.title)}</h3><div class="big">${r.first_score} / ${r.total}</div><p class="mut" style="margin:0">1차 제출${r.second?` · 다시 풀기 ${r.second_score} / ${r.total}`:''}</p>
+  ${Object.keys(by).length?`<h3 style="font-size:16px;margin-top:14px">틀린 문제의 개념</h3><ul class="list">${Object.entries(by).map(([c,ns])=>`<li><span class="grow"><b>${esc(c)}</b></span><span class="tag r">${ns.join(', ')}번</span></li>`).join('')}</ul>`:''}
+  <div class="qg">${last.map((v,i)=>`<div class="${wr.includes(i+1)?'x':''}">${i+1}번<br>${CIR[v-1]}${fin&&wr.includes(i+1)?` → ${CIR[r.answers[i]-1]}`:''}</div>`).join('')}</div>
+  <p class="mut" style="margin:0 0 10px;font-size:13px">${fin?(wr.length?'화살표 뒤가 정답이에요. 풀이는 해설지에서 확인하세요.':'모두 맞혔어요.'):'빨간 문제를 다시 풀어 보세요. 정답은 다시 제출하면 보여요.'}</p>
+  <div class="row"><button id="cl">닫기</button>${fin?'':'<button id="rq" class="pri">틀린 문제 다시 풀기</button>'}</div>`);
+  $('#cl').onclick=close;const b=$('#rq');if(b)b.onclick=()=>quizOmr(q,r)};
+const weakList=w=>`<ul class="list">${w.map(c=>`<li><span class="grow"><b>${esc(c.concept)}</b><br><span class="mut" style="font-size:13px">${esc(c.refs||'')} 틀림${c.fixed?` · 다시 풀어 ${c.fixed}문항 맞힘`:''}</span></span><span class="tag ${c.correct===0?'r':'o'}">${c.total}문항 중 ${c.correct}문항 맞힘</span></li>`).join('')}</ul>`;
+const aQuiz=async()=>{const p=$('#pane');const [{data:qs},{data:st},T]=await Promise.all([sb.from('quizzes').select('*').order('week').order('id'),sb.rpc('admin_quiz_stats'),getTargets()]);
+  const S=Object.fromEntries((st||[]).map(x=>[x.quiz_id,x]));const list=qs||[];
+  p.innerHTML=`<div class="card"><h2>교재 과제</h2><p class="mut" style="margin:0 0 6px">학생이 답을 제출하면 자동으로 채점돼요. 성취도는 1차 제출 점수예요.</p>
+  ${list.length?`<ul class="list">${list.map(q=>{const x=S[q.id]||{};return `<li class="${q.visible?'':'hid'}"><span class="grow"><b>${esc(q.title)}</b>${q.visible?'':' <span class="tag">숨김</span>'}<br><span class="mut" style="font-size:13px">${esc([...(q.schools||[]),...(q.grades||[])].join(' · ')||'모든 학생')}<br>제출 ${x.submitted||0}/${x.students||0}명${x.avg_pct!=null?` · 평균 ${Number(x.avg_pct)}점`:''}</span></span><button data-q="${q.id}" style="min-height:38px">결과</button><button data-e="${q.id}" style="min-height:38px">수정</button></li>`}).join('')}</ul>`:'<p class="mut">과제가 없어요.</p>'}
+  <button id="nq" style="width:100%;margin-top:10px">새 과제 만들기</button></div>`;
+  $('#nq').onclick=()=>quizEdit(null,T.sch);p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>quizAdmin(list.find(q=>q.id==b.dataset.q)));p.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>quizEdit(list.find(q=>q.id==b.dataset.e),T.sch))};
+const quizAdmin=async q=>{const {data}=await sb.rpc('admin_quiz_detail',{p_quiz:q.id});const L=data||[],sub=L.filter(x=>x.first_score!=null),n=sub.length,C=q.concepts||[];
+  const wr=Array.from({length:q.total},(_,i)=>({n:i+1,c:C[i]||'',w:sub.filter(x=>x.wrong.includes(i+1)).length})).filter(x=>x.w).sort((a,b)=>b.w-a.w||a.n-b.n);
+  sheet(`<h3>${esc(q.title)}</h3><p class="mut" style="margin:0">제출 ${n} / ${L.length}명</p>
+  <h3 style="font-size:16px;margin-top:14px">많이 틀린 문항</h3>${wr.length?`<ul class="list">${wr.slice(0,8).map(x=>`<li><b>${x.n}번</b><span class="grow">${esc(x.c)}</span><span class="tag r">${n}명 중 ${x.w}명</span></li>`).join('')}</ul>`:`<p class="mut" style="margin:0">${n?'틀린 문항이 없어요.':'아직 제출한 학생이 없어요.'}</p>`}
+  <h3 style="font-size:16px;margin-top:14px">학생별 결과</h3>${L.length?`<ul class="list">${L.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.school||'')} ${esc(x.grade||'')}</span>${x.first_score!=null&&x.wrong.length?`<br><span class="mut" style="font-size:13px">틀림 ${x.wrong.map(k=>k+'번').join(', ')}</span>`:''}</span>${x.first_score==null?'<span class="tag r">미제출</span>':`<b>${x.first_score}/${q.total}</b>${x.second_score!=null?`<span class="tag g">재도전 ${x.second_score}</span>`:''}<button data-rs="${x.student_id}" style="min-height:36px;padding:4px 8px;font-size:13px">초기화</button>`}</li>`).join('')}</ul>`:'<p class="mut">대상 학생이 없어요.</p>'}
+  <button id="cl" style="width:100%;margin-top:10px">닫기</button>`);$('#cl').onclick=()=>{close();aQuiz()};
+  document.querySelectorAll('#sbox [data-rs]').forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='제출 지우기?';return}busy(b,async()=>{const {error}=await sb.from('quiz_subs').delete().eq('quiz_id',q.id).eq('student_id',b.dataset.rs);toast(error?'지우지 못했어요.':'제출 기록을 지웠어요. 다시 낼 수 있어요.');quizAdmin(q)})})};
+const quizEdit=async(q,sch)=>{let key='';if(q){const {data}=await sb.from('quiz_keys').select('answers').eq('quiz_id',q.id).single();key=(data?.answers||[]).join('')}
+  sheet(`<h3>${q?'과제 수정':'새 과제 만들기'}</h3><form id="qf"><label for="qw">주차</label><select id="qw">${Array.from({length:11},(_,i)=>`<option value="${i}" ${i===(q?q.week:1)?'selected':''}>${i?i+'주차':'기타'}</option>`).join('')}</select>
+  <label for="qt">제목</label><input id="qt" maxlength="80" required value="${esc(q?.title||'')}" placeholder="예: 문법 교재 1주차 과제">
+  <label for="qa">정답 <span class="mut">· 1번부터 숫자로 이어서</span></label><input id="qa" required inputmode="numeric" value="${key}" placeholder="예: 443531454514212"><p class="mut" id="qn" style="margin:4px 0 0;font-size:13px"></p>
+  <label for="qc">문항별 개념 <span class="mut">· 선택, 한 줄에 하나씩</span></label><textarea id="qc" rows="4" placeholder="1번 개념&#10;2번 개념">${esc((q?.concepts||[]).join('\n'))}</textarea>
+  ${tgtUI(sch,q?.schools||[],q?.grades||[],'q',!!q&&!q.schools.length&&!q.grades.length)}
+  <label class="row" style="color:var(--ink);font-size:15px;flex-wrap:nowrap"><input id="qv" type="checkbox" ${!q||q.visible?'checked':''} style="width:22px;min-height:22px;flex:none"> 학생에게 보이기</label>
+  <div class="err" id="qerr"></div><div class="row"><button type="button" id="cl">닫기</button><button class="pri">저장</button></div></form>${q?'<button id="qd" class="dan" style="width:100%;margin-top:8px">과제 삭제</button>':''}`);
+  const cnt=()=>{$('#qn').textContent=`${$('#qa').value.replace(/\s/g,'').length}문항`};cnt();$('#qa').oninput=cnt;bindT('q');$('#cl').onclick=close;
+  $('#qf').onsubmit=async e=>{e.preventDefault();const k=$('#qa').value.replace(/\s/g,''),err=$('#qerr'),con=$('#qc').value.split('\n').map(x=>x.trim());while(con.length&&!con[con.length-1])con.pop();
+    if(!/^[1-5]{1,60}$/.test(k)){err.textContent='정답은 1~5 숫자만, 60문항까지 적어 주세요.';return}
+    if(con.length&&(con.length!==k.length||con.some(x=>!x))){err.textContent=`개념은 비워 두거나 ${k.length}줄을 모두 적어 주세요. 지금 ${con.filter(Boolean).length}줄이에요.`;return}
+    const T=getT('q');if(!T){err.textContent=TERR;return}
+    await busy(e.submitter,async()=>{const {error}=await sb.rpc('admin_save_quiz',{p_id:q?q.id:null,p_week:+$('#qw').value,p_title:$('#qt').value.trim(),p_answers:[...k].map(Number),p_schools:T.schools,p_grades:T.grades,p_visible:$('#qv').checked,p_concepts:con});
+      if(error){err.textContent=/submissions/.test(error.message||'')?'이미 제출한 학생이 있어 문항 수는 바꿀 수 없어요.':'저장하지 못했어요.';return}close();toast('저장했어요.');aQuiz()})};
+  const d=$('#qd');if(d)d.onclick=()=>{if(d.dataset.ok!=='1'){d.dataset.ok='1';d.textContent='학생 제출 기록도 지워져요. 삭제?';return}busy(d,async()=>{const {error}=await sb.from('quizzes').delete().eq('id',q.id);close();toast(error?'삭제하지 못했어요.':'삭제했어요.');aQuiz()})}};
+
+/* ---------- 학생 관리 · 성취 리포트 ---------- */
+const AREAS=[['reading','독서'],['literature','문학'],['grammar','문법']];
+const avg=(rows,k)=>{const v=rows.map(r=>r[k]).filter(x=>x!=null).map(Number);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null};
+const reportHTML=(p,sc,sm,qz=[],cs=[])=>{const done=qz.filter(q=>q.first_score!=null),qT=done.reduce((a,q)=>a+q.total,0),qC=done.reduce((a,q)=>a+q.first_score,0);const weak=cs.filter(c=>c.correct<c.total),good=cs.filter(c=>c.correct===c.total&&c.total>=2).map(c=>c.concept);const rows=(sc||[]).slice().sort((a,b)=>a.week-b.week);const last=rows.length?rows[rows.length-1].week:0;
+  return `<div class="rep"><p class="mut" style="margin:0">압도적 국어 · PCC</p><h2 style="margin:2px 0">${last?`${last}주차까지 `:''}성취 점검 리포트</h2>
+  <p class="mut" style="margin:0">${esc(p.name)} · ${esc(p.school||'')} ${esc(p.grade||'')}</p>
+  <h3>영역별 평균</h3>${AREAS.map(([k,t])=>{const a=avg(rows,k);return `<div class="ar"><b>${t}</b><div class="bar"><i style="width:${a??0}%"></i></div><span>${a==null?'-':a+'점'}</span></div>`}).join('')}
+  <h3>주차별 점수</h3>${rows.length?`<table><tr><th>주차</th>${AREAS.map(([,t])=>`<th>${t}</th>`).join('')}</tr>${rows.map(r=>`<tr><td>${r.week}주</td>${AREAS.map(([k])=>`<td>${r[k]==null?'-':Number(r[k])}</td>`).join('')}</tr>`).join('')}</table>`:'<p class="mut" style="margin:0">아직 입력된 점수가 없어요.</p>'}
+  ${qz.length?`<h3>문법 교재 과제</h3>${done.length?`<p style="margin:0 0 6px;font-size:14px">과제 ${done.length}회, 모두 ${qT}문항 가운데 <b>${qC}문항</b>을 처음에 맞혔습니다.</p><table><tr><th style="text-align:left">과제</th><th>1차</th><th>다시 풀기</th></tr>${done.map(q=>`<tr><td style="text-align:left">${esc(q.title)}</td><td>${q.first_score}/${q.total}</td><td>${q.second_score!=null?`${q.second_score}/${q.total}`:q.first_score===q.total?'만점':'-'}</td></tr>`).join('')}</table>`:'<p class="mut" style="margin:0">아직 제출한 과제가 없어요.</p>'}`:''}
+  ${weak.length?`<h3>보완할 개념</h3>${weakList(weak.slice(0,6))}`:''}${good.length?`<h3>잘 이해한 개념</h3><p style="margin:0;font-size:14px">${good.slice(0,8).map(esc).join(', ')}</p>`:''}
+  <h3>클리닉과 영상</h3><ul class="list"><li><span class="grow">클리닉 출석</span><b>${sm?`${sm.attended}회`:'-'}</b>${sm&&sm.absent?`<span class="tag r">결석 ${sm.absent}회</span>`:''}</li><li><span class="grow">영상 시청 완료</span><b>${sm?`${sm.videos_done} / ${sm.videos_total}편`:'-'}</b></li></ul></div>`};
+const printReport=html=>{$('#print').innerHTML=`<div class="card">${html}</div>`;try{window.print()}catch(e){toast('인쇄를 열지 못했어요.')}};
+const reportSheet=async p=>{const id=p.student_id||p.id;const [{data:sc},{data:sm},{data:qz},{data:cs}]=await Promise.all([sb.from('scores').select('*').eq('student_id',id),sb.rpc('student_summary',{p_student:id}),sb.rpc('student_quizzes',{p_student:id}),sb.rpc('student_concepts',{p_student:id})]);
+  const html=reportHTML(p,sc,(sm||[])[0],qz||[],cs||[]);sheet(`${html}<div class="row" style="margin-top:14px"><button id="pr" class="pri">인쇄 · PDF 저장</button><button id="cl">닫기</button></div>`);
+  $('#cl').onclick=close;$('#pr').onclick=()=>printReport(html)};
+const aStu=async()=>{
+  const p=$('#pane');const {data:ov,error}=await sb.rpc('admin_students_overview');
+  if(error){p.innerHTML='<div class="card">불러오지 못했어요.</div>';return}
+  const all=ov||[];const key=x=>`${x.school||'학교 미입력'} · ${x.grade||'-'}`;const grp={};all.forEach(x=>grp[key(x)]=(grp[key(x)]||0)+1);
+  if(sGrp&&!grp[sGrp])sGrp='';const list=all.filter(x=>!sGrp||key(x)===sGrp);
+  let mode=aStu.mode||'view';const cw=weekNo(monday(new Date()))||1;let w=aStu.w||cw;
+  const draw=async()=>{
+    let body='';
+    if(mode==='view'){body=list.length?`<ul class="list">${list.map(x=>`<li><span class="grow"><b>${esc(x.name)}</b> <span class="mut">${esc(x.school||'')} ${esc(x.grade||'')}</span><br><span class="mut" style="font-size:13px">독서 ${x.avg_r??'-'} · 문학 ${x.avg_l??'-'} · 문법 ${x.avg_g??'-'} · 출석 ${x.attended}회 · 영상 ${x.videos_done}/${x.videos_total}</span></span><button data-r="${x.student_id}" style="min-height:38px">리포트</button></li>`).join('')}</ul>`:'<p class="mut">승인된 학생이 없어요.</p>'}
+    else{const {data:sc}=await sb.from('scores').select('*').eq('week',w);const S=Object.fromEntries((sc||[]).map(r=>[r.student_id,r]));
+      body=`<div class="row" style="margin-bottom:8px"><label for="sw" style="margin:0;flex:none">주차</label><select id="sw" style="flex:1">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${i+1===w?'selected':''}>${i+1}주차</option>`).join('')}</select></div>
+      <p class="mut" style="margin:0 0 6px;font-size:13px">100점 기준으로 적어 주세요. 비워 두면 그 영역은 기록하지 않아요.</p>
+      ${list.length?`<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;font-size:13px">학생</th>${AREAS.map(([,t])=>`<th style="font-size:13px">${t}</th>`).join('')}</tr>${list.map(x=>`<tr data-id="${x.student_id}"><td style="padding:4px 0"><b>${esc(x.name)}</b><br><span class="mut" style="font-size:12px">${esc(x.grade||'')}</span></td>${AREAS.map(([k])=>`<td style="text-align:center"><input class="sc" data-k="${k}" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="${S[x.student_id]&&S[x.student_id][k]!=null?Number(S[x.student_id][k]):''}"></td>`).join('')}</tr>`).join('')}</table><button id="sfill" style="width:100%;margin-top:10px">빈 문법 칸을 과제 점수로 채우기</button><button id="ssv" class="pri" style="width:100%;margin-top:10px">${w}주차 점수 저장</button>`:'<p class="mut">승인된 학생이 없어요.</p>'}`}
+    p.innerHTML=`<div class="card"><h2>학생 관리</h2>${Object.keys(grp).length>1?chipRow(Object.entries(grp).sort().map(([k,n])=>[k,n+'명']),sGrp,'data-g'):''}
+    <div class="seg"><button data-md="view" aria-pressed="${mode==='view'}">리포트 보기</button><button data-md="edit" aria-pressed="${mode==='edit'}">점수 입력</button></div>${body}</div>`;
+    p.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{sGrp=b.dataset.g;aStu()});
+    p.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{aStu.mode=mode=b.dataset.md;draw()});
+    p.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>reportSheet(all.find(x=>x.student_id===b.dataset.r)));
+    const sw=$('#sw');if(sw)sw.onchange=()=>{aStu.w=w=+sw.value;draw()};
+    const sf=$('#sfill');if(sf)sf.onclick=()=>busy(sf,async()=>{const {data:qs}=await sb.from('quizzes').select('id,total,title').eq('week',w);const ids=Object.fromEntries((qs||[]).filter(q=>q.title.includes('문법')).map(q=>[q.id,q.total]));const {data:ss}=await sb.from('quiz_subs').select('quiz_id,student_id,first_score');let n=0;
+      (ss||[]).forEach(x=>{if(!ids[x.quiz_id])return;const i=p.querySelector(`tr[data-id="${x.student_id}"] [data-k=grammar]`);if(i&&i.value===''){i.value=Math.round(x.first_score/ids[x.quiz_id]*100);n++}});toast(n?`${n}명을 채웠어요. 저장을 눌러 주세요.`:`${w}주차 문법 과제에서 채울 점수가 없어요.`)});
+    const sv=$('#ssv');if(sv)sv.onclick=()=>busy(sv,async()=>{const rows=[];let bad=false;
+      p.querySelectorAll('tr[data-id]').forEach(tr=>{const r={student_id:tr.dataset.id,week:w,updated_at:new Date().toISOString()};let any=false;
+        tr.querySelectorAll('[data-k]').forEach(i=>{const v=i.value.trim();if(v===''){r[i.dataset.k]=null}else{const n=+v;if(!(n>=0&&n<=100))bad=true;r[i.dataset.k]=n;any=true}});if(any)rows.push(r)});
+      if(bad){toast('점수는 0~100 사이로 적어 주세요.');return}
+      if(!rows.length){toast('입력한 점수가 없어요.');return}
+      const {error}=await sb.from('scores').upsert(rows,{onConflict:'student_id,week'});toast(error?'저장하지 못했어요.':`${w}주차 점수 ${rows.length}명을 저장했어요.`)})};
+  draw()};
+const parentReport=async()=>{const [{data:k},{data:sc},{data:sm},{data:qz},{data:cs}]=await Promise.all([sb.from('profiles').select('name,school,grade').eq('id',me.child_id),sb.from('scores').select('*').eq('student_id',me.child_id),sb.rpc('student_summary',{p_student:me.child_id}),sb.rpc('student_quizzes',{p_student:me.child_id}),sb.rpc('student_concepts',{p_student:me.child_id})]);
+  const c=(k||[])[0]||{name:'자녀'};const html=reportHTML(c,sc,(sm||[])[0],qz||[],cs||[]);
+  app.innerHTML=`<div class="card">${html}<button id="pr" style="width:100%;margin-top:14px">인쇄 · PDF 저장</button></div>`;$('#pr').onclick=()=>printReport(html);addNav()};
 
 /* ---------- 시작 ---------- */
 const boot=async()=>{
@@ -457,12 +629,12 @@ const boot=async()=>{
   if(!session){loginView();return}
   const {data,error}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
   if(error||!data){app.innerHTML=`<div class="card center"><p>회원 정보를 찾지 못했어요.</p><button id="lo">로그아웃</button></div>`;$('#lo').onclick=async()=>{await sb.auth.signOut();loginView()};return}
-  me=data;$('#hbtn').hidden=false;
+  me=data;$('#hbtn').hidden=false;setNav(false);
   $('#hsub').textContent=`${me.name} · ${me.role==='admin'?'관리자':me.role==='parent'?'학부모':'학생'}`;
   if(me.status!=='approved'){pendingView();return}
   if(me.role==='admin')adminView();else userHome();
 };
-sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){me=null;$('#hsub').textContent='대치명인 분당캠퍼스 · 한장희T'}});
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){me=null;$('#hsub').textContent='압도적 국어 · 한장희T';setNav(false)}});
 boot();
 }
 </script>

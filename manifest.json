@@ -1,10 +1,10 @@
 {
- "name": "압도적 국어 클리닉",
- "short_name": "압도적 클리닉",
+ "name": "PCC 클리닉 · 영상 학습",
+ "short_name": "PCC",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#C9551F",
+ "background_color": "#f5f2ee",
+ "theme_color": "#ffffff",
  "lang": "ko",
  "icons": [
   {
