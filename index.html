@@ -355,12 +355,14 @@ const adminFn=async body=>{const {data:{session}}=await sb.auth.getSession();
   try{return await fetch(URL_+'/functions/v1/admin-user',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify(body)}).then(x=>x.json())}catch(e){return {error:'인터넷 연결을 확인해 주세요.'}}};
 const memberSheet=(r,schools=[])=>{
   sheet(`<h3>${esc(r.name)}</h3><p class="mut" style="margin:0">${esc(phoneFmt(r.phone))} · 로그인 ${esc(r.login.endsWith(PHONE_DOMAIN)?'휴대폰 번호':r.login)}</p>
+  ${r.role==='parent'&&r.status==='approved'&&canSms()?`<a href="sms:${esc(r.phone)}" style="display:inline-block;margin-top:8px">문자 쓰기</a>`:''}
   ${r.role==='student'?`<form id="sgf"><div class="row"><div><label for="ms">학교</label><input id="ms" maxlength="30" list="mslist" value="${esc(r.school||'')}"><datalist id="mslist">${schools.filter(x=>x!=='학교 미입력').map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
-  <div><label for="mg">학년</label><select id="mg">${[...new Set([...GRADES,r.grade||'기타'])].map(g=>`<option ${g===(r.grade||'')?'selected':''}>${esc(g)}</option>`).join('')}</select></div></div><button style="width:100%;margin-top:8px">학교·학년 저장</button></form>`:''}
+  <div><label for="mg">학년</label><select id="mg">${[...new Set([...GRADES,r.grade||'기타'])].map(g=>`<option ${g===(r.grade||'')?'selected':''}>${esc(g)}</option>`).join('')}</select></div></div><button style="width:100%;margin-top:8px">학교·학년 저장</button></form>${r.status==='approved'?'<div class="nbox" id="smsb" style="margin:14px 0 0"></div>':''}`:''}
   <form id="rpf"><label for="rp">임시 비밀번호로 바꾸기</label><div class="row" style="flex-wrap:nowrap"><input id="rp" minlength="6" required placeholder="6자 이상"><button>변경</button></div></form>
   <div class="row" style="margin-top:14px">${r.status==='approved'?'<button id="sus">승인 취소(대기로)</button>':'<button id="apv" class="pri">승인</button>'}<button id="dl" class="dan">회원 삭제</button></div>
   <button id="cl" style="width:100%;margin-top:10px">닫기</button>`);
   $('#cl').onclick=close;
+  if($('#smsb'))smsBox(r.id);
   const sgf=$('#sgf');if(sgf)sgf.onsubmit=async e=>{e.preventDefault();await busy(e.submitter,async()=>{const {error}=await sb.from('profiles').update({school:$('#ms').value.trim()||null,grade:$('#mg').value}).eq('id',r.id);close();toast(error?'저장하지 못했어요.':'학교·학년을 바꿨어요.');adminView()})};
   $('#rpf').onsubmit=async e=>{e.preventDefault();await busy(e.submitter,async()=>{const x=await adminFn({action:'reset_password',user_id:r.id,password:$('#rp').value});toast(x.error||'비밀번호를 바꿨어요. 학생에게 알려 주세요.')})};
   const sus=$('#sus');if(sus)sus.onclick=()=>busy(sus,async()=>{await sb.from('profiles').update({status:'pending'}).eq('id',r.id);close();toast('대기로 돌렸어요.');adminView()});
@@ -678,13 +680,34 @@ const quizAdmin=async q=>{const {data}=await sb.rpc('admin_quiz_detail',{p_quiz:
   document.querySelectorAll('#sbox [data-rp]').forEach(b=>b.onclick=()=>busy(b,()=>quizReport(q,L.find(x=>x.student_id===b.dataset.rp))))};
 /* 리포트 보내기: 학부모 앱, 카톡·문자 공유, 인쇄 */
 const sendUI=`<label for="rm">선생님 한마디 <span class="mut">· 선택, 보내는 리포트에 같이 들어가요</span></label><textarea id="rm" class="ta" maxlength="400" style="min-height:76px"></textarea>
-  <button id="sp" class="pri" style="width:100%;margin-top:10px">학부모 앱으로 보내기</button><p class="mut" id="sph" style="margin:4px 0 0;font-size:13px"></p><div class="row" style="margin-top:8px"><button id="sk">카톡·문자로 공유</button><button id="pr">인쇄 · PDF 저장</button></div>`;
+  <button id="sp" class="pri" style="width:100%;margin-top:10px">학부모 앱으로 보내기</button><p class="mut" id="sph" style="margin:4px 0 0;font-size:13px"></p><div class="row" style="margin-top:8px"><button id="sk">카톡 등으로 공유</button><button id="pr">인쇄 · PDF 저장</button></div><div class="nbox" id="smsb" style="margin:12px 0 0"></div>`;
+/* 학부모께 문자: 관리자 휴대폰의 문자 앱을 번호·내용이 채워진 채로 연다. 전송은 선생님이 직접 누른다 */
+const PHONE_RE=/^01[016789]\d{7,8}$/;
+const canSms=()=>/iPhone|iPad|iPod|Android|Macintosh/.test(navigator.userAgent);
+const smsHref=(n,t)=>`sms:${n}${/Android/.test(navigator.userAgent)?'?':'&'}body=${encodeURIComponent(t)}`;
+const smsBox=async(sid,getText)=>{const box=$('#smsb');if(!box)return;
+  const [{data:ps,error:e1},{data:sv,error:e2}]=await Promise.all([sb.from('profiles').select('name,phone').eq('role','parent').eq('status','approved').eq('child_id',sid),sb.from('parent_phones').select('phone').eq('student_id',sid).maybeSingle()]);if(!document.body.contains(box))return;
+  if(e1||e2){box.innerHTML='<p class="mut" style="margin:0">학부모 번호를 불러오지 못했어요.</p>';return}
+  let saved=sv?.phone||'';const P=(ps||[]).filter(x=>x.phone),opt=[...P.map(x=>[x.phone,x.name]),...(saved&&!P.some(x=>x.phone===saved)?[[saved,'저장한 번호']]:[])];
+  box.innerHTML=`<h4>학부모께 문자 보내기</h4><label for="smn" style="margin-top:4px">학부모 휴대폰 번호</label><input id="smn" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000" value="${esc(phoneFmt(saved||P[0]?.phone||''))}">
+  ${opt.length>1?`<div class="seg" style="flex-wrap:wrap;margin-bottom:0">${opt.map(([n,t])=>`<button type="button" data-sn="${esc(n)}" style="flex:0 0 auto;min-height:36px;padding:4px 12px;font-size:14px">${esc(t)} ${esc(phoneFmt(n))}</button>`).join('')}</div>`:''}
+  ${getText?'':'<label for="smt">보낼 내용</label><textarea id="smt" class="ta" maxlength="900" style="min-height:90px"></textarea>'}
+  <div class="err" id="sme"></div><button type="button" id="smg" class="pri" style="width:100%;margin-top:8px">문자 보내기</button><p class="mut" style="margin:6px 0 0;font-size:13px">${canSms()?'문자 앱이 열리면 내용을 확인하고 전송을 눌러 주세요.':'이 기기에는 문자 앱이 없어서 내용을 복사해 드려요. 휴대폰에서 열면 바로 보낼 수 있어요.'}</p>`;
+  const i=$('#smn'),num=()=>i.value.replace(/^\s*\+82\s*-?\s*0?/,'0').replace(/\D/g,''),err=$('#sme');
+  const keep=async()=>{const n=num();if(!PHONE_RE.test(n)||n===saved||P.some(x=>x.phone===n))return;const {error}=await sb.from('parent_phones').upsert({student_id:sid,phone:n,updated_at:new Date().toISOString()});if(error){toast('번호를 저장하지 못했어요.');return}saved=n;toast('번호를 저장했어요. 다음부터 자동으로 채워져요.')};
+  i.onchange=()=>{const n=num();if(!i.value.trim()&&saved){sb.from('parent_phones').delete().eq('student_id',sid).then(({error})=>{if(!error)saved='';toast(error?'번호를 지우지 못했어요.':'저장한 번호를 지웠어요.')});return}if(PHONE_RE.test(n)){i.value=phoneFmt(n);err.textContent='';keep()}};
+  box.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{i.value=phoneFmt(b.dataset.sn);err.textContent=''});
+  $('#smg').onclick=async()=>{const n=num(),t=getText?getText():$('#smt').value.trim();if(!PHONE_RE.test(n)){err.textContent='휴대폰 번호를 확인해 주세요.';i.focus();return}if(!t){err.textContent='보낼 내용을 적어 주세요.';return}err.textContent='';
+    if(window.__DEMO){toast('체험판에서는 문자 앱을 열지 않아요.');return}
+    if(canSms()){location.href=smsHref(n,t);return}
+    try{await navigator.clipboard.writeText(t);toast('문자 내용을 복사했어요.')}catch(e){toast('복사하지 못했어요. 휴대폰에서 열어 주세요.')}}};
 const withMsg=(html,m)=>m?html.replace(/<\/div>\s*$/,`<h3>선생님 한마디</h3><p class="qtx" style="margin:0">${esc(m)}</p></div>`):html;
 const bindSend=async(sid,title,html,text)=>{const msg=()=>$('#rm').value.trim();$('#pr').onclick=()=>printReport(withMsg(html,msg()));
-  $('#sk').onclick=async()=>{const t=text+(msg()?`\n\n선생님 한마디\n${msg()}`:'');if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+  const full=()=>text+(msg()?`\n\n선생님 한마디\n${msg()}`:'');smsBox(sid,full);
+  $('#sk').onclick=async()=>{const t=full();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(t);toast('리포트 글을 복사했어요. 카톡이나 문자에 붙여 넣으세요.')}catch(e){toast('이 브라우저에서는 공유할 수 없어요. PDF로 저장해 보내 주세요.')}};
   const b=$('#sp');b.disabled=true;const [{data:ps},{data:old}]=await Promise.all([sb.from('profiles').select('id,name').eq('role','parent').eq('status','approved').eq('child_id',sid),sb.from('sent_reports').select('id,title,created_at').eq('student_id',sid).order('id',{ascending:false})]);if(!document.body.contains(b))return;
-  const P=ps||[],prev=(old||[]).find(x=>x.title===title);if(!P.length){$('#sph').textContent='연결된 학부모 계정이 없어요. 학부모가 앱에 가입하면 보낼 수 있어요. 지금은 카톡·문자나 PDF로 보내 주세요.';return}
+  const P=ps||[],prev=(old||[]).find(x=>x.title===title);if(!P.length){$('#sph').textContent='연결된 학부모 계정이 없어요. 학부모가 앱에 가입하면 보낼 수 있어요. 지금은 아래 문자나 PDF로 보내 주세요.';return}
   b.disabled=false;$('#sph').textContent=`받는 분: ${P.map(x=>x.name).join(', ')}${prev?` · ${when(prev.created_at)}에 이미 보냈어요`:''}`;
   b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=`${P.map(x=>x.name).join(', ')}께 보낼까요? 한 번 더 누르세요`;return}
     busy(b,async()=>{const {error}=await sb.from('sent_reports').insert({student_id:sid,title,html:withMsg(html,msg())});if(error){toast('보내지 못했어요. 다시 시도해 주세요.');return}b.dataset.ok='';b.textContent='학부모 앱으로 보내기';$('#sph').textContent='방금 보냈어요.';toast('학부모 앱으로 보냈어요.')})}};
